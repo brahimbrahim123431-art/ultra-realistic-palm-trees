@@ -88,14 +88,20 @@ public class CrownBlock extends BaseEntityBlock {
             // Place the new crown first so the old one is never left unsupported.
             BlockPos top = pos.above(species.step);
             level.setBlock(top, state.setValue(SIZE, size + 1), 3);
-            for (int y = species.step - 1; y >= 0; y--) {
-                level.setBlock(pos.above(y), PalmBuilder.trunk(species), 3);
+            BlockPos base = pos;
+            while (isGrownTrunk(level.getBlockState(base.below()))) {
+                base = base.below();
             }
+            PalmBuilder.column(level, base, species, top.getY() - base.getY());
             if (size + 1 == 3) {
                 PalmBuilder.addFruit(level, top.below(), species, random, 0);
             }
         } else {
             PalmBuilder.addFruit(level, pos.below(), species, random, 0);
         }
+    }
+
+    private boolean isGrownTrunk(BlockState state) {
+        return state.is(PalmBuilder.trunk(species).getBlock()) && state.getValue(TrunkBlock.NATURAL);
     }
 }

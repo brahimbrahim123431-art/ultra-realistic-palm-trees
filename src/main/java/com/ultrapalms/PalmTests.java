@@ -68,4 +68,22 @@ public class PalmTests {
         helper.assertBlockProperty(fruit, FruitBlock.AGE, 0);
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void usingTrunkPicksFruitFromTallPalm(GameTestHelper helper) {
+        helper.setBlock(BASE.below(), Blocks.DIRT);
+        ServerLevel level = helper.getLevel();
+        BlockPos base = helper.absolutePos(BASE);
+        PalmBuilder.build(level, base, Species.DATE, 11, 3, level.random);
+        BlockPos top = BASE.above(10);
+        if (helper.getBlockState(top).getValue(TrunkBlock.BEND) != 4) {
+            helper.fail("top of a tall palm is not curved");
+        }
+        BlockPos fruit = top.north();
+        helper.setBlock(fruit, UltraPalms.DATE_CLUSTER.get().defaultBlockState()
+                .setValue(FruitBlock.FACING, Direction.NORTH).setValue(FruitBlock.AGE, 2));
+        helper.useBlock(BASE);
+        helper.assertBlockProperty(fruit, FruitBlock.AGE, 0);
+        helper.succeed();
+    }
 }

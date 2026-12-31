@@ -26,13 +26,21 @@ public final class PalmBuilder {
     }
 
     public static void build(LevelAccessor level, BlockPos base, Species species, int height, int size, RandomSource random) {
-        for (int y = 0; y < height; y++) {
-            level.setBlock(base.above(y), trunk(species), 3);
-        }
+        column(level, base, species, height);
         CrownBlock crown = species == Species.DATE ? UltraPalms.DATE_CROWN.get() : UltraPalms.COCONUT_CROWN.get();
         level.setBlock(base.above(height), crown.defaultBlockState().setValue(CrownBlock.SIZE, size), 3);
         if (size == 3) {
             addFruit(level, base.above(height - 1), species, random, random.nextInt(3));
+        }
+    }
+
+    /** Places the trunk; the top four blocks of a tall palm curve to one side. */
+    public static void column(LevelAccessor level, BlockPos base, Species species, int height) {
+        // Derived from the position, so a palm keeps leaning the same way as it grows.
+        Direction lean = Direction.from2DDataValue(Math.floorMod(base.getX() * 31 + base.getZ() * 17, 4));
+        for (int y = 0; y < height; y++) {
+            int bend = height >= 6 ? Math.max(0, y - (height - 5)) : 0;
+            level.setBlock(base.above(y), trunk(species).setValue(TrunkBlock.FACING, lean).setValue(TrunkBlock.BEND, bend), 3);
         }
     }
 

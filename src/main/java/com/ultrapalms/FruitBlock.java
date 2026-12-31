@@ -95,13 +95,18 @@ public class FruitBlock extends BaseEntityBlock {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide) {
-            ItemStack fruit = species == Species.DATE
-                    ? new ItemStack(UltraPalms.DATES.get(), 4 + level.random.nextInt(4))
-                    : new ItemStack(UltraPalms.COCONUT.get(), 2 + level.random.nextInt(2));
-            Block.popResource(level, pos, fruit);
-            level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 1.0F);
-            level.setBlock(pos, state.setValue(AGE, 0), 2);
+            harvest(state, level, pos, pos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    /** Drops the ripe fruit at dropAt and starts the bunch over. */
+    public void harvest(BlockState state, Level level, BlockPos pos, BlockPos dropAt) {
+        ItemStack fruit = species == Species.DATE
+                ? new ItemStack(UltraPalms.DATES.get(), 4 + level.random.nextInt(4))
+                : new ItemStack(UltraPalms.COCONUT.get(), 2 + level.random.nextInt(2));
+        Block.popResource(level, dropAt, fruit);
+        level.playSound(null, dropAt, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.setBlock(pos, state.setValue(AGE, 0), 2);
     }
 }

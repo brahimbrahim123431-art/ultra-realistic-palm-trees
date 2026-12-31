@@ -4,11 +4,13 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.ultrapalms.FruitBlock;
 import com.ultrapalms.FruitBlockEntity;
 import com.ultrapalms.Species;
+import com.ultrapalms.TrunkBlock;
 import com.ultrapalms.UltraPalms;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
@@ -25,6 +27,19 @@ public class FruitRenderer implements BlockEntityRenderer<FruitBlockEntity> {
 
     @Override
     public void render(FruitBlockEntity fruit, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        BlockState state = fruit.getBlockState();
+        if (fruit.getLevel() == null || !(state.getBlock() instanceof FruitBlock)) {
+            return;
+        }
+        BlockPos trunk = fruit.getBlockPos().relative(state.getValue(FruitBlock.FACING).getOpposite());
+        Vec3 offset = TrunkBlock.middleOffset(fruit.getLevel().getBlockState(trunk));
+        pose.pushPose();
+        pose.translate(offset.x, offset.y, offset.z);
+        draw(fruit, partialTick, pose, buffers, light, overlay);
+        pose.popPose();
+    }
+
+    private void draw(FruitBlockEntity fruit, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         Level level = fruit.getLevel();
         BlockState state = fruit.getBlockState();
         if (level == null || !(state.getBlock() instanceof FruitBlock block)) {
@@ -89,7 +104,7 @@ public class FruitRenderer implements BlockEntityRenderer<FruitBlockEntity> {
 
     @Override
     public AABB getRenderBoundingBox(FruitBlockEntity fruit) {
-        return new AABB(fruit.getBlockPos()).inflate(1.5);
+        return new AABB(fruit.getBlockPos()).inflate(2.5);
     }
 
     @Override

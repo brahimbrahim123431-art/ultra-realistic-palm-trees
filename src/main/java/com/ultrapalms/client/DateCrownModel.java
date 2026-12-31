@@ -39,7 +39,7 @@ final class DateCrownModel {
                 double yaw = 2 * Math.PI * i / count + tier * 0.47 + jitter(seed) * 0.2;
                 double lift = TIERS[tier][1] + jitter(seed + 7) * 0.13;
                 double droop = TIERS[tier][2] + jitter(seed + 9) * 0.15;
-                double length = TIERS[tier][3] * (1 + jitter(seed + 3) * 0.1) * scale;
+                double length = TIERS[tier][3] * 1.15 * (1 + jitter(seed + 3) * 0.1) * scale;
                 Vec3 root = centre.add(0, jitter(seed + 5) * 0.12 * scale, 0);
                 frond(mesh, root, yaw, lift, droop, length, COLOURS[tier], seed, scale, time, wind, skip);
             }

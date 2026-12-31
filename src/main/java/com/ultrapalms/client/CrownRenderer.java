@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.ultrapalms.CrownBlock;
 import com.ultrapalms.CrownBlockEntity;
 import com.ultrapalms.Species;
+import com.ultrapalms.TrunkBlock;
 import com.ultrapalms.UltraPalms;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -31,6 +32,17 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
 
     @Override
     public void render(CrownBlockEntity crown, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        if (crown.getLevel() == null) {
+            return;
+        }
+        Vec3 offset = TrunkBlock.topOffset(crown.getLevel().getBlockState(crown.getBlockPos().below()));
+        pose.pushPose();
+        pose.translate(offset.x, offset.y, offset.z);
+        draw(crown, partialTick, pose, buffers, light, overlay);
+        pose.popPose();
+    }
+
+    private void draw(CrownBlockEntity crown, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         Level level = crown.getLevel();
         BlockState state = crown.getBlockState();
         if (level == null || !(state.getBlock() instanceof CrownBlock block)) {
@@ -110,7 +122,7 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
 
     @Override
     public AABB getRenderBoundingBox(CrownBlockEntity crown) {
-        return new AABB(crown.getBlockPos()).inflate(6);
+        return new AABB(crown.getBlockPos()).inflate(7);
     }
 
     @Override
@@ -120,6 +132,6 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
 
     @Override
     public int getViewDistance() {
-        return 160;
+        return 192;
     }
 }

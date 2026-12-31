@@ -1,8 +1,8 @@
 package com.ultrapalms;
 
 public enum Species {
-    DATE("date", 2, 1),
-    COCONUT("coconut", 3, 2);
+    DATE("date", 2, 3),
+    COCONUT("coconut", 3, 4);
 
     public final String id;
     public final int youngHeight;
