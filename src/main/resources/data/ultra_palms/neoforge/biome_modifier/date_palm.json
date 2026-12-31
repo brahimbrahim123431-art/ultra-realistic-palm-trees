@@ -1,0 +1,6 @@
+{
+ "type": "neoforge:add_features",
+ "biomes": "minecraft:desert",
+ "features": "ultra_palms:date_palm",
+ "step": "vegetal_decoration"
+}

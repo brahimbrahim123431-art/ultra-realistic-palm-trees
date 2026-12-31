@@ -1,0 +1,49 @@
+package com.ultrapalms;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
+
+public final class PalmBuilder {
+    private PalmBuilder() {
+    }
+
+    public static BlockState trunk(Species species) {
+        TrunkBlock block = species == Species.DATE ? UltraPalms.DATE_TRUNK.get() : UltraPalms.COCONUT_TRUNK.get();
+        return block.defaultBlockState().setValue(TrunkBlock.NATURAL, true);
+    }
+
+    /** True if the blocks above the base are free. */
+    public static boolean hasRoom(LevelAccessor level, BlockPos base, int height) {
+        for (int y = 1; y <= height; y++) {
+            if (!level.getBlockState(base.above(y)).canBeReplaced()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void build(LevelAccessor level, BlockPos base, Species species, int height, int size, RandomSource random) {
+        for (int y = 0; y < height; y++) {
+            level.setBlock(base.above(y), trunk(species), 3);
+        }
+        CrownBlock crown = species == Species.DATE ? UltraPalms.DATE_CROWN.get() : UltraPalms.COCONUT_CROWN.get();
+        level.setBlock(base.above(height), crown.defaultBlockState().setValue(CrownBlock.SIZE, size), 3);
+        if (size == 3) {
+            addFruit(level, base.above(height - 1), species, random, random.nextInt(3));
+        }
+    }
+
+    /** Hangs bunches on the free sides of the top trunk block. */
+    public static void addFruit(LevelAccessor level, BlockPos top, Species species, RandomSource random, int age) {
+        FruitBlock fruit = species == Species.DATE ? UltraPalms.DATE_CLUSTER.get() : UltraPalms.COCONUT_CLUSTER.get();
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            BlockPos pos = top.relative(side);
+            if (level.getBlockState(pos).isAir() && random.nextInt(4) != 0) {
+                level.setBlock(pos, fruit.defaultBlockState().setValue(FruitBlock.FACING, side).setValue(FruitBlock.AGE, age), 3);
+            }
+        }
+    }
+}

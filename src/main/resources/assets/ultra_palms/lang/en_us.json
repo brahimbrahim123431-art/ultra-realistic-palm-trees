@@ -1,0 +1,14 @@
+{
+ "item.ultra_palms.dates": "Dates",
+ "item.ultra_palms.coconut": "Coconut",
+ "block.ultra_palms.date_palm_trunk": "Date Palm Trunk",
+ "block.ultra_palms.coconut_palm_trunk": "Coconut Palm Trunk",
+ "block.ultra_palms.palm_planks": "Palm Planks",
+ "block.ultra_palms.date_palm_crown": "Date Palm Crown",
+ "block.ultra_palms.coconut_palm_crown": "Coconut Palm Crown",
+ "block.ultra_palms.date_cluster": "Date Cluster",
+ "block.ultra_palms.coconut_cluster": "Coconut Cluster",
+ "block.ultra_palms.date_palm_sapling": "Date Palm Sapling",
+ "block.ultra_palms.coconut_palm_sapling": "Coconut Palm Sapling",
+ "itemGroup.ultra_palms": "Ultra Realistic Palm Trees"
+}

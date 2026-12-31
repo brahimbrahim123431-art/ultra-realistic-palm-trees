@@ -1,0 +1,14 @@
+{
+ "item.ultra_palms.dates": "تمر",
+ "item.ultra_palms.coconut": "جوز الهند",
+ "block.ultra_palms.date_palm_trunk": "جذع نخلة التمر",
+ "block.ultra_palms.coconut_palm_trunk": "جذع نخلة جوز الهند",
+ "block.ultra_palms.palm_planks": "ألواح خشب النخيل",
+ "block.ultra_palms.date_palm_crown": "رأس نخلة التمر",
+ "block.ultra_palms.coconut_palm_crown": "رأس نخلة جوز الهند",
+ "block.ultra_palms.date_cluster": "عذق تمر",
+ "block.ultra_palms.coconut_cluster": "عنقود جوز الهند",
+ "block.ultra_palms.date_palm_sapling": "فسيلة نخلة التمر",
+ "block.ultra_palms.coconut_palm_sapling": "شتلة جوز الهند",
+ "itemGroup.ultra_palms": "النخيل الواقعي"
+}

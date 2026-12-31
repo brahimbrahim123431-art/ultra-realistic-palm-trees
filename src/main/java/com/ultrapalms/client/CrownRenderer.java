@@ -1,0 +1,116 @@
+package com.ultrapalms.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.ultrapalms.CrownBlock;
+import com.ultrapalms.CrownBlockEntity;
+import com.ultrapalms.Species;
+import com.ultrapalms.UltraPalms;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/** Draws curved, folded, wind-blown fronds around the crown block. */
+public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
+    private static final int SEGMENTS = 14;
+    private static final ResourceLocation DATE = texture("date_frond");
+    private static final ResourceLocation COCONUT = texture("coconut_frond");
+    private static final ResourceLocation HEART = texture("crown_heart");
+
+    public CrownRenderer(BlockEntityRendererProvider.Context context) {
+    }
+
+    private static ResourceLocation texture(String name) {
+        return ResourceLocation.fromNamespaceAndPath(UltraPalms.MODID, "textures/entity/" + name + ".png");
+    }
+
+    @Override
+    public void render(CrownBlockEntity crown, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        Level level = crown.getLevel();
+        BlockState state = crown.getBlockState();
+        if (level == null || !(state.getBlock() instanceof CrownBlock block)) {
+            return;
+        }
+        boolean date = block.species == Species.DATE;
+        double scale = 0.45 + 0.183 * state.getValue(CrownBlock.SIZE);
+        float wind = Mesh.wind(level, partialTick);
+        float time = Mesh.time(level, crown.getBlockPos(), partialTick);
+        Vec3 centre = new Vec3(0.5, 0.35, 0.5);
+
+        Mesh heart = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(HEART)), pose.last(), light, overlay);
+        heart.ellipsoid(centre, 0.42 * scale, 0.65 * scale, 0xFFFFFF);
+
+        Mesh leaves = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(date ? DATE : COCONUT)), pose.last(), light, overlay);
+        // Three tiers: young upright fronds, spreading fronds, old drooping fronds.
+        int[] counts = date ? new int[]{7, 11, 10} : new int[]{4, 8, 8};
+        double[] elevation = {1.15, 0.55, -0.05};
+        double[] droop = date ? new double[]{1.0, 1.4, 1.5} : new double[]{1.2, 1.8, 1.9};
+        double length = (date ? 4.0 : 4.8) * scale;
+        double width = (date ? 0.75 : 0.95) * scale;
+        for (int tier = 0; tier < 3; tier++) {
+            for (int i = 0; i < counts[tier]; i++) {
+                int seed = tier * 31 + i;
+                double yaw = 2 * Math.PI * i / counts[tier] + tier * 0.4 + jitter(seed) * 0.25;
+                double lift = elevation[tier] + jitter(seed + 7) * 0.18;
+                double len = length * (1.0 + jitter(seed + 3) * 0.12) * (tier == 0 ? 0.8 : 1.0);
+                frond(leaves, centre, yaw, lift, droop[tier], len, width, time, wind, seed, tier == 2 ? 0xD8D09A : 0xFFFFFF);
+            }
+        }
+    }
+
+    private static double jitter(int seed) {
+        return Math.sin(seed * 12.9898) % 1.0;
+    }
+
+    private void frond(Mesh mesh, Vec3 root, double yaw, double lift, double droop, double length, double width,
+                       float time, float wind, int seed, int rgb) {
+        double step = length / SEGMENTS;
+        Vec3 flat = new Vec3(Math.cos(yaw), 0, Math.sin(yaw));
+        Vec3 side = new Vec3(-flat.z, 0, flat.x);
+        Vec3 spine = root;
+        Vec3 lastLeft = null;
+        Vec3 lastRight = null;
+        Vec3 lastSpine = null;
+        for (int i = 0; i <= SEGMENTS; i++) {
+            float t = i / (float) SEGMENTS;
+            // Two overlapping waves avoid a mechanical rhythm; tips move most.
+            double sway = (Math.sin(time * 0.055 * Math.sqrt(wind) + seed * 1.7 + t * 2.0) * 0.07
+                    + Math.sin(time * 0.137 + seed * 0.9) * 0.025) * wind * t * t;
+            double flutter = Math.sin(time * 0.31 + seed + t * 9.0) * 0.035 * wind * t;
+            double half = width * (0.25 + 0.75 * Math.sin(Math.PI * Math.min(1.0, t * 0.85 + 0.1)));
+            Vec3 out = side.scale(half);
+            Vec3 left = spine.add(out).add(0, -half * 0.35 + flutter, 0);
+            Vec3 right = spine.subtract(out).add(0, -half * 0.35 - flutter, 0);
+            if (lastSpine != null) {
+                float v0 = (i - 1) / (float) SEGMENTS;
+                mesh.quad(lastLeft, lastSpine, spine, left, 0.0F, v0, 0.5F, t, rgb);
+                mesh.quad(lastSpine, lastRight, right, spine, 0.5F, v0, 1.0F, t, rgb);
+            }
+            lastLeft = left;
+            lastRight = right;
+            lastSpine = spine;
+            double angle = lift - droop * t * t + sway;
+            spine = spine.add(flat.scale(Math.cos(angle) * step)).add(0, Math.sin(angle) * step, 0);
+        }
+    }
+
+    @Override
+    public AABB getRenderBoundingBox(CrownBlockEntity crown) {
+        return new AABB(crown.getBlockPos()).inflate(6);
+    }
+
+    @Override
+    public boolean shouldRenderOffScreen(CrownBlockEntity crown) {
+        return true;
+    }
+
+    @Override
+    public int getViewDistance() {
+        return 160;
+    }
+}

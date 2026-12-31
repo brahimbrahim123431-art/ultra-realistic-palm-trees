@@ -1,0 +1,71 @@
+package com.ultrapalms;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Run by the game test server during the GitHub build. */
+@GameTestHolder(UltraPalms.MODID)
+@PrefixGameTestTemplate(false)
+public class PalmTests {
+    private static final BlockPos BASE = new BlockPos(8, 2, 8);
+
+    private static void plantAndGrow(GameTestHelper helper, PalmSaplingBlock sapling, Species species, CrownBlock crown) {
+        helper.setBlock(BASE.below(), Blocks.DIRT);
+        helper.setBlock(BASE, sapling);
+        ServerLevel level = helper.getLevel();
+        BlockPos base = helper.absolutePos(BASE);
+        for (int i = 0; i < 3; i++) {
+            BlockState state = level.getBlockState(base);
+            sapling.advance(state, level, base, level.random);
+        }
+        int height = species.youngHeight;
+        for (int size = 0; size < 3; size++) {
+            BlockPos top = base.above(height);
+            BlockState state = level.getBlockState(top);
+            if (!state.is(crown)) {
+                helper.fail("missing crown at size " + size);
+            }
+            crown.grow(state, level, top, level.random);
+            height += 2;
+        }
+        if (!level.getBlockState(base.above(height)).is(crown)) {
+            helper.fail("palm did not reach full height");
+        }
+        // Cutting the base must bring the whole palm down.
+        level.destroyBlock(base, true);
+        int finalHeight = height;
+        helper.succeedWhen(() -> {
+            if (!level.getBlockState(base.above(finalHeight)).isAir()) {
+                helper.fail("crown still standing");
+            }
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void datePalmGrowsAndFalls(GameTestHelper helper) {
+        plantAndGrow(helper, UltraPalms.DATE_SAPLING.get(), Species.DATE, UltraPalms.DATE_CROWN.get());
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void coconutPalmGrowsAndFalls(GameTestHelper helper) {
+        plantAndGrow(helper, UltraPalms.COCONUT_SAPLING.get(), Species.COCONUT, UltraPalms.COCONUT_CROWN.get());
+    }
+
+    @GameTest(template = "empty")
+    public static void ripeFruitCanBeHarvested(GameTestHelper helper) {
+        helper.setBlock(BASE, UltraPalms.DATE_TRUNK.get());
+        BlockPos fruit = BASE.north();
+        helper.setBlock(fruit, UltraPalms.DATE_CLUSTER.get().defaultBlockState()
+                .setValue(FruitBlock.FACING, Direction.NORTH).setValue(FruitBlock.AGE, 2));
+        helper.useBlock(fruit);
+        helper.assertBlockProperty(fruit, FruitBlock.AGE, 0);
+        helper.succeed();
+    }
+}

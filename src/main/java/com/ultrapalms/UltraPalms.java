@@ -1,0 +1,89 @@
+package com.ultrapalms;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+@Mod(UltraPalms.MODID)
+public class UltraPalms {
+    public static final String MODID = "ultra_palms";
+
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
+    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, MODID);
+    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+
+    private static BlockBehaviour.Properties wood() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD);
+    }
+
+    private static BlockBehaviour.Properties plant() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.3F).sound(SoundType.GRASS).noOcclusion();
+    }
+
+    public static final DeferredItem<Item> DATES = ITEMS.registerSimpleItem("dates",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.6F).build()));
+    public static final DeferredItem<Item> COCONUT = ITEMS.registerSimpleItem("coconut",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.5F).build()));
+
+    public static final DeferredBlock<TrunkBlock> DATE_TRUNK = BLOCKS.register("date_palm_trunk", () -> new TrunkBlock(wood().noOcclusion(), 12));
+    public static final DeferredBlock<TrunkBlock> COCONUT_TRUNK = BLOCKS.register("coconut_palm_trunk", () -> new TrunkBlock(wood().noOcclusion(), 10));
+    public static final DeferredBlock<Block> PLANKS = BLOCKS.register("palm_planks", () -> new Block(wood()));
+    public static final DeferredBlock<CrownBlock> DATE_CROWN = BLOCKS.register("date_palm_crown", () -> new CrownBlock(plant(), Species.DATE));
+    public static final DeferredBlock<CrownBlock> COCONUT_CROWN = BLOCKS.register("coconut_palm_crown", () -> new CrownBlock(plant(), Species.COCONUT));
+    public static final DeferredBlock<FruitBlock> DATE_CLUSTER = BLOCKS.register("date_cluster", () -> new FruitBlock(plant().randomTicks(), Species.DATE));
+    public static final DeferredBlock<FruitBlock> COCONUT_CLUSTER = BLOCKS.register("coconut_cluster", () -> new FruitBlock(plant().randomTicks(), Species.COCONUT));
+    public static final DeferredBlock<PalmSaplingBlock> DATE_SAPLING = BLOCKS.register("date_palm_sapling",
+            () -> new PalmSaplingBlock(plant().noCollission().instabreak().randomTicks(), Species.DATE));
+    public static final DeferredBlock<PalmSaplingBlock> COCONUT_SAPLING = BLOCKS.register("coconut_palm_sapling",
+            () -> new PalmSaplingBlock(plant().noCollission().instabreak().randomTicks(), Species.COCONUT));
+
+    static {
+        ITEMS.registerSimpleBlockItem(DATE_TRUNK);
+        ITEMS.registerSimpleBlockItem(COCONUT_TRUNK);
+        ITEMS.registerSimpleBlockItem(PLANKS);
+        ITEMS.registerSimpleBlockItem(DATE_SAPLING);
+        ITEMS.registerSimpleBlockItem(COCONUT_SAPLING);
+    }
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrownBlockEntity>> CROWN_ENTITY = BLOCK_ENTITIES.register("crown",
+            () -> BlockEntityType.Builder.of(CrownBlockEntity::new, DATE_CROWN.get(), COCONUT_CROWN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FruitBlockEntity>> FRUIT_ENTITY = BLOCK_ENTITIES.register("fruit",
+            () -> BlockEntityType.Builder.of(FruitBlockEntity::new, DATE_CLUSTER.get(), COCONUT_CLUSTER.get()).build(null));
+
+    public static final DeferredHolder<Feature<?>, PalmFeature> DATE_FEATURE = FEATURES.register("date_palm", () -> new PalmFeature(Species.DATE));
+    public static final DeferredHolder<Feature<?>, PalmFeature> COCONUT_FEATURE = FEATURES.register("coconut_palm", () -> new PalmFeature(Species.COCONUT));
+
+    static {
+        TABS.register("palms", () -> CreativeModeTab.builder()
+                .title(Component.translatable("itemGroup.ultra_palms"))
+                .icon(() -> new ItemStack(DATES.get()))
+                .displayItems((params, out) -> ITEMS.getEntries().forEach(e -> out.accept(e.get())))
+                .build());
+    }
+
+    public UltraPalms(IEventBus bus) {
+        BLOCKS.register(bus);
+        ITEMS.register(bus);
+        BLOCK_ENTITIES.register(bus);
+        FEATURES.register(bus);
+        TABS.register(bus);
+    }
+}
