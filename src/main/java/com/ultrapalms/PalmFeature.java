@@ -24,7 +24,7 @@ public class PalmFeature extends Feature<NoneFeatureConfiguration> {
         if (!level.getBlockState(base.below()).is(BlockTags.SAND) && !level.getBlockState(base.below()).is(BlockTags.DIRT)) {
             return false;
         }
-        int height = species.youngHeight + 4 + random.nextInt(4);
+        int height = species.youngHeight + 3 * species.step + random.nextInt(2);
         if (!level.getFluidState(base).isEmpty() || !level.getBlockState(base).canBeReplaced() || !PalmBuilder.hasRoom(level, base, height + 1)) {
             return false;
         }

@@ -13,6 +13,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class FruitRenderer implements BlockEntityRenderer<FruitBlockEntity> {
@@ -39,20 +40,14 @@ public class FruitRenderer implements BlockEntityRenderer<FruitBlockEntity> {
         Vec3 anchor = new Vec3(0.5, 0.95, 0.5).subtract(out.scale(0.7));
         Vec3 bunch = new Vec3(0.5, 0.55, 0.5).subtract(out.scale(0.15)).add(side.scale(swing));
         Mesh mesh = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(SKIN)), pose.last(), light, overlay);
+        if (block.species == Species.DATE) {
+            date(mesh, out, side.scale(swing), age, Mesh.detail(fruit.getBlockPos()));
+            return;
+        }
         for (int i = 0; i <= 8; i++) {
             mesh.ellipsoid(anchor.add(bunch.add(0, 0.2, 0).subtract(anchor).scale(i / 8.0)), 0.035, 0.06, 0xA8892F);
         }
-        if (block.species == Species.DATE) {
-            int colour = new int[]{0x7FA23A, 0xE0A72E, 0x7A3A18}[age];
-            double size = 0.035 + 0.008 * age;
-            for (int i = 0; i < 48; i++) {
-                double a = i * 2.39996;
-                double depth = (i % 12) / 12.0;
-                double r = 0.07 + 0.14 * Math.sin(Math.PI * (depth * 0.8 + 0.15));
-                Vec3 p = bunch.add(Math.cos(a) * r, 0.2 - depth * 0.6 - (i / 12) * 0.03, Math.sin(a) * r);
-                mesh.ellipsoid(p, size, size * 1.7, colour);
-            }
-        } else {
+        {
             int colour = new int[]{0x8DBA45, 0xB3A83C, 0x8A5A2B}[age];
             double size = 0.11 + 0.035 * age;
             for (int i = 0; i < 4; i++) {
@@ -61,6 +56,40 @@ public class FruitRenderer implements BlockEntityRenderer<FruitBlockEntity> {
                 mesh.ellipsoid(p, size, size * 1.25, colour);
             }
         }
+    }
+
+    private static final int[][] DATE_COLOURS = {
+            {0x6E9433, 0x80A53C, 0x5F842C, 0x8CAE45, 0x769A38},
+            {0xE0A72E, 0xD08F22, 0xE8BC45, 0xC77F1E, 0xDA9C2A},
+            {0xA92F16, 0xC2451A, 0x8E2412, 0x7A3413, 0xD0621F}};
+
+    /** A heavy bunch of individual dates on an arching orange stalk. */
+    private static void date(Mesh mesh, Vec3 out, Vec3 swing, int age, int skip) {
+        Vec3 side = new Vec3(-out.z, 0, out.x);
+        Vec3 anchor = new Vec3(0.5, 1.3, 0.5).subtract(out.scale(0.75));
+        Vec3 centre = new Vec3(0.5, 0.9, 0.5).add(out.scale(0.5)).add(swing);
+        Vec3 bend = anchor.add(centre.subtract(anchor).scale(0.5)).add(0, 0.45, 0);
+        Vec3 previous = anchor;
+        Vec3 w = side.scale(0.035);
+        for (int i = 1; i <= 8; i++) {
+            double k = i / 8.0;
+            Vec3 p = anchor.scale((1 - k) * (1 - k)).add(bend.scale(2 * k * (1 - k))).add(centre.add(0, 0.2, 0).scale(k * k));
+            mesh.quad(previous.subtract(w), previous.add(w), p.add(w), p.subtract(w), 0.0F, 0.0F, 1.0F, 1.0F, 0xC9922E);
+            previous = p;
+        }
+        for (int i = 0; i < 130; i += skip) {
+            double a = i * 2.39996;
+            double d = i / 130.0;
+            double r = (0.06 + 0.3 * Math.sin(Math.PI * (d * 0.78 + 0.14))) * (0.55 + 0.45 * Math.abs(DateCrownModel.jitter(i + 2)));
+            Vec3 p = centre.add(Math.cos(a) * r, 0.22 - d * 0.85, Math.sin(a) * r);
+            double size = (0.04 + 0.008 * age) * (skip == 1 ? 1.0 : 1.35);
+            mesh.ellipsoid(p, size, size * 1.68, DATE_COLOURS[age][i % 5], 4, 6);
+        }
+    }
+
+    @Override
+    public AABB getRenderBoundingBox(FruitBlockEntity fruit) {
+        return new AABB(fruit.getBlockPos()).inflate(1.5);
     }
 
     @Override

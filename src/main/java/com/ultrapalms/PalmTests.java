@@ -33,7 +33,7 @@ public class PalmTests {
                 helper.fail("missing crown at size " + size);
             }
             crown.grow(state, level, top, level.random);
-            height += 2;
+            height += species.step;
         }
         if (!level.getBlockState(base.above(height)).is(crown)) {
             helper.fail("palm did not reach full height");

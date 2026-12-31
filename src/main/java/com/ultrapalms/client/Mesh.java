@@ -2,6 +2,7 @@ package com.ultrapalms.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -48,9 +49,17 @@ final class Mesh {
                 .setNormal(pose, (float) n.x, (float) n.y, (float) n.z);
     }
 
+    /** 1 close to the camera, 2 or 4 further away, to keep frame rates up. */
+    static int detail(BlockPos pos) {
+        double d = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(Vec3.atCenterOf(pos));
+        return d < 40 * 40 ? 1 : d < 80 * 80 ? 2 : 4;
+    }
+
     void ellipsoid(Vec3 centre, double radius, double halfHeight, int rgb) {
-        int rings = 5;
-        int sides = 8;
+        ellipsoid(centre, radius, halfHeight, rgb, 5, 8);
+    }
+
+    void ellipsoid(Vec3 centre, double radius, double halfHeight, int rgb, int rings, int sides) {
         for (int i = 0; i < rings; i++) {
             for (int j = 0; j < sides; j++) {
                 quad(point(centre, radius, halfHeight, i, j, rings, sides),

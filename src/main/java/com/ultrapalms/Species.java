@@ -1,13 +1,17 @@
 package com.ultrapalms;
 
 public enum Species {
-    DATE("date", 2),
-    COCONUT("coconut", 3);
+    DATE("date", 2, 1),
+    COCONUT("coconut", 3, 2);
 
     public final String id;
     public final int youngHeight;
 
-    Species(String id, int youngHeight) {
+    /** Trunk blocks gained at each growth step. */
+    public final int step;
+
+    Species(String id, int youngHeight, int step) {
+        this.step = step;
         this.id = id;
         this.youngHeight = youngHeight;
     }

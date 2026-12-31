@@ -18,7 +18,7 @@ import net.minecraft.world.phys.Vec3;
 /** Draws curved, folded, wind-blown fronds around the crown block. */
 public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
     private static final int SEGMENTS = 14;
-    private static final ResourceLocation DATE = texture("date_frond");
+    private static final ResourceLocation LEAFLET = texture("leaflet");
     private static final ResourceLocation COCONUT = texture("coconut_frond");
     private static final ResourceLocation HEART = texture("crown_heart");
 
@@ -41,17 +41,24 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
         float wind = Mesh.wind(level, partialTick);
         float time = Mesh.time(level, crown.getBlockPos(), partialTick);
         Vec3 centre = new Vec3(0.5, 0.35, 0.5);
+        if (date) {
+            Mesh head = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(HEART)), pose.last(), light, overlay);
+            DateCrownModel.heart(head, centre, scale);
+            Mesh leaflets = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(LEAFLET)), pose.last(), light, overlay);
+            DateCrownModel.fronds(leaflets, centre, scale, time, wind, Mesh.detail(crown.getBlockPos()));
+            return;
+        }
 
         Mesh heart = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(HEART)), pose.last(), light, overlay);
         heart.ellipsoid(centre, 0.42 * scale, 0.65 * scale, 0xFFFFFF);
 
-        Mesh leaves = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(date ? DATE : COCONUT)), pose.last(), light, overlay);
+        Mesh leaves = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(COCONUT)), pose.last(), light, overlay);
         // Three tiers: young upright fronds, spreading fronds, old drooping fronds.
-        int[] counts = date ? new int[]{7, 11, 10} : new int[]{4, 8, 8};
+        int[] counts = {4, 8, 8};
         double[] elevation = {1.15, 0.55, -0.05};
-        double[] droop = date ? new double[]{1.0, 1.4, 1.5} : new double[]{1.2, 1.8, 1.9};
-        double length = (date ? 4.0 : 4.8) * scale;
-        double width = (date ? 0.75 : 0.95) * scale;
+        double[] droop = {1.2, 1.8, 1.9};
+        double length = 4.8 * scale;
+        double width = 0.95 * scale;
         for (int tier = 0; tier < 3; tier++) {
             for (int i = 0; i < counts[tier]; i++) {
                 int seed = tier * 31 + i;
