@@ -79,9 +79,9 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
         for (int i = 0; i <= SEGMENTS; i++) {
             float t = i / (float) SEGMENTS;
             // Two overlapping waves avoid a mechanical rhythm; tips move most.
-            double sway = (Math.sin(time * 0.055 * Math.sqrt(wind) + seed * 1.7 + t * 2.0) * 0.07
-                    + Math.sin(time * 0.137 + seed * 0.9) * 0.025) * wind * t * t;
-            double flutter = Math.sin(time * 0.31 + seed + t * 9.0) * 0.035 * wind * t;
+            double sway = (Math.sin(time * 0.055 + seed * 1.7 + t * 2.0) * 0.11
+                    + Math.sin(time * 0.137 + seed * 0.9) * 0.035) * (0.5 + 0.5 * wind) * t * t;
+            double flutter = Math.sin(time * 0.31 + seed + t * 9.0) * 0.05 * wind * t;
             double half = width * (0.25 + 0.75 * Math.sin(Math.PI * Math.min(1.0, t * 0.85 + 0.1)));
             Vec3 out = side.scale(half);
             Vec3 left = spine.add(out).add(0, -half * 0.35 + flutter, 0);
@@ -96,6 +96,8 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
             lastSpine = spine;
             double angle = lift - droop * t * t + sway;
             spine = spine.add(flat.scale(Math.cos(angle) * step)).add(0, Math.sin(angle) * step, 0);
+            // In rain and storms the whole frond is pushed downwind (towards +X).
+            spine = spine.add(0.15 * (wind - 1.0F) * t * step, 0, 0);
         }
     }
 
