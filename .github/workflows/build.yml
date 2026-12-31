@@ -1,5 +1,7 @@
 name: Build mod
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,3 +21,10 @@ jobs:
           name: Ultra_Realistic_Palm_Trees
           path: build/libs/Ultra_Realistic_Palm_Trees.jar
           if-no-files-found: error
+      - name: Publish the jar as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          unzip -l build/libs/Ultra_Realistic_Palm_Trees.jar
+          gh release create "v1.0.0-build${{ github.run_number }}" build/libs/Ultra_Realistic_Palm_Trees.jar \
+            --title "Ultra Realistic Palm Trees 1.0.0" --notes "Minecraft 1.21.1, NeoForge 21.1" --latest
