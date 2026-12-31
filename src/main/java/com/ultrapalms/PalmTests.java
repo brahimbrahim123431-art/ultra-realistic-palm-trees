@@ -5,6 +5,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.BoneMealItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -84,6 +87,23 @@ public class PalmTests {
                 .setValue(FruitBlock.FACING, Direction.NORTH).setValue(FruitBlock.AGE, 2));
         helper.useBlock(BASE);
         helper.assertBlockProperty(fruit, FruitBlock.AGE, 0);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void boneMealOnSaplingThenTrunkGivesTallPalm(GameTestHelper helper) {
+        helper.setBlock(BASE.below(), Blocks.DIRT);
+        helper.setBlock(BASE, UltraPalms.DATE_SAPLING.get());
+        // The same item a player clicks with.
+        for (int i = 0; i < 6; i++) {
+            BlockPos at = helper.absolutePos(BASE);
+            if (!BoneMealItem.growCrop(new ItemStack(Items.BONE_MEAL), helper.getLevel(), at)) {
+                helper.fail("bone meal refused on click " + (i + 1));
+            }
+        }
+        if (!helper.getBlockState(BASE.above(11)).is(UltraPalms.DATE_CROWN.get())) {
+            helper.fail("six uses of bone meal did not give a full-grown palm");
+        }
         helper.succeed();
     }
 }

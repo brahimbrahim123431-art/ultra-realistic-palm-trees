@@ -26,5 +26,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           unzip -l build/libs/Ultra_Realistic_Palm_Trees.jar
-          gh release create "v1.0.0-build${{ github.run_number }}" build/libs/Ultra_Realistic_Palm_Trees.jar \
-            --title "Ultra Realistic Palm Trees 1.0.0" --notes "Minecraft 1.21.1, NeoForge 21.1" --latest
+          gh release create "v1.1.0-build${{ github.run_number }}" build/libs/Ultra_Realistic_Palm_Trees.jar \
+            --title "Ultra Realistic Palm Trees 1.1.0" --notes "Minecraft 1.21.1, NeoForge 21.1" --latest

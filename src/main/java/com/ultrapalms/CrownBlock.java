@@ -6,9 +6,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -18,7 +21,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** The living top of a palm: grows the tree upwards, then keeps it supplied with fruit. */
-public class CrownBlock extends BaseEntityBlock {
+public class CrownBlock extends BaseEntityBlock implements BonemealableBlock {
     public static final IntegerProperty SIZE = IntegerProperty.create("size", 0, 3);
     public static final MapCodec<CrownBlock> CODEC = simpleCodec(p -> new CrownBlock(p, Species.DATE));
     private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 12, 13);
@@ -74,6 +77,41 @@ public class CrownBlock extends BaseEntityBlock {
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (random.nextInt(4) == 0) {
             grow(state, level, pos, random);
+        }
+    }
+
+    /** Bone meal grows a young palm one step, or ripens the fruit of a full-grown one. */
+    @Override
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+        if (state.getValue(SIZE) < 3) {
+            return true;
+        }
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            BlockState fruit = level.getBlockState(pos.below().relative(side));
+            if (fruit.getBlock() instanceof FruitBlock && fruit.getValue(FruitBlock.AGE) < 2) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+        return true;
+    }
+
+    @Override
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+        if (state.getValue(SIZE) < 3) {
+            grow(state, level, pos, random);
+            return;
+        }
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            BlockPos at = pos.below().relative(side);
+            BlockState fruit = level.getBlockState(at);
+            if (fruit.getBlock() instanceof FruitBlock && fruit.getValue(FruitBlock.AGE) < 2) {
+                level.setBlock(at, fruit.setValue(FruitBlock.AGE, fruit.getValue(FruitBlock.AGE) + 1), 2);
+            }
         }
     }
 

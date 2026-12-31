@@ -9,7 +9,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -25,7 +27,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Palm trunk. Trunks grown by a tree (NATURAL) fall when the part below is cut.
  * The upper blocks of a tall palm use BEND 1..4 to curve towards FACING without leaving their column.
  */
-public class TrunkBlock extends Block {
+public class TrunkBlock extends Block implements BonemealableBlock {
     public static final BooleanProperty NATURAL = BooleanProperty.create("natural");
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final IntegerProperty BEND = IntegerProperty.create("bend", 0, 4);
@@ -68,6 +70,37 @@ public class TrunkBlock extends Block {
         }
         int bend = state.getValue(BEND);
         return along(state, (END[Math.max(bend - 1, 0)] + END[bend]) / 2);
+    }
+
+    /** The growing crown soon gets out of reach, so bone meal on the trunk is passed up to it. */
+    private BlockPos crownAbove(LevelReader level, BlockPos pos) {
+        BlockPos top = pos.above();
+        while (level.getBlockState(top).is(this)) {
+            top = top.above();
+        }
+        return top;
+    }
+
+    @Override
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+        BlockPos top = crownAbove(level, pos);
+        BlockState crown = level.getBlockState(top);
+        return state.getValue(NATURAL) && crown.getBlock() instanceof CrownBlock block
+                && block.isValidBonemealTarget(level, top, crown);
+    }
+
+    @Override
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+        return true;
+    }
+
+    @Override
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+        BlockPos top = crownAbove(level, pos);
+        BlockState crown = level.getBlockState(top);
+        if (crown.getBlock() instanceof CrownBlock block) {
+            block.performBonemeal(level, random, top, crown);
+        }
     }
 
     /** The fruit of a tall palm is out of reach, so using its trunk shakes down every ripe bunch. */
