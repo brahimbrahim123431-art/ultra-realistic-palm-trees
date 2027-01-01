@@ -60,15 +60,16 @@ public class FruitRenderer implements BlockEntityRenderer<FruitBlockEntity> {
             return;
         }
         boolean doum = block.species == Species.DOUM;
+        boolean foxtail = block.species == Species.FOXTAIL;
         for (int i = 0; i <= 8; i++) {
             mesh.ellipsoid(anchor.add(bunch.add(0, 0.2, 0).subtract(anchor).scale(i / 8.0)), 0.035, 0.06, 0xA8892F);
         }
         {
-            int colour = (doum ? new int[]{0x8A9A3A, 0xC9892E, 0xA8561F} : new int[]{0x8DBA45, 0xB3A83C, 0x8A5A2B})[age];
-            double size = (doum ? 0.085 : 0.11) + 0.035 * age;
-            for (int i = 0; i < (doum ? 7 : 4); i++) {
+            int colour = (foxtail ? new int[]{0x6F9A38, 0xE0861F, 0xD8481A} : doum ? new int[]{0x8A9A3A, 0xC9892E, 0xA8561F} : new int[]{0x8DBA45, 0xB3A83C, 0x8A5A2B})[age];
+            double size = (foxtail ? 0.065 : doum ? 0.085 : 0.11) + 0.035 * age;
+            for (int i = 0; i < (foxtail ? 12 : doum ? 7 : 4); i++) {
                 double a = i * Math.PI / 2 + 0.4;
-                Vec3 p = bunch.add(Math.cos(a) * 0.16, (i % 2) * -0.14, Math.sin(a) * 0.16);
+                Vec3 p = bunch.add(Math.cos(a) * 0.16, foxtail ? 0.2 - i * 0.05 : (i % 2) * -0.14, Math.sin(a) * 0.16);
                 mesh.ellipsoid(p, size, size * 1.25, colour);
             }
         }

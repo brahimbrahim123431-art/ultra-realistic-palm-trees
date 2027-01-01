@@ -1,0 +1,112 @@
+{
+ "variants": {
+  "bottom=0,top=0": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_0_0"
+  },
+  "bottom=0,top=1": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_0_1"
+  },
+  "bottom=0,top=2": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_0_2"
+  },
+  "bottom=0,top=3": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_0_3"
+  },
+  "bottom=0,top=4": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_0_4"
+  },
+  "bottom=0,top=5": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_0_5"
+  },
+  "bottom=1,top=0": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_1_0"
+  },
+  "bottom=1,top=1": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_1_1"
+  },
+  "bottom=1,top=2": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_1_2"
+  },
+  "bottom=1,top=3": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_1_3"
+  },
+  "bottom=1,top=4": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_1_4"
+  },
+  "bottom=1,top=5": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_1_5"
+  },
+  "bottom=2,top=0": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_2_0"
+  },
+  "bottom=2,top=1": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_2_1"
+  },
+  "bottom=2,top=2": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_2_2"
+  },
+  "bottom=2,top=3": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_2_3"
+  },
+  "bottom=2,top=4": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_2_4"
+  },
+  "bottom=2,top=5": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_2_5"
+  },
+  "bottom=3,top=0": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_3_0"
+  },
+  "bottom=3,top=1": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_3_1"
+  },
+  "bottom=3,top=2": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_3_2"
+  },
+  "bottom=3,top=3": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_3_3"
+  },
+  "bottom=3,top=4": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_3_4"
+  },
+  "bottom=3,top=5": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_3_5"
+  },
+  "bottom=4,top=0": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_4_0"
+  },
+  "bottom=4,top=1": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_4_1"
+  },
+  "bottom=4,top=2": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_4_2"
+  },
+  "bottom=4,top=3": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_4_3"
+  },
+  "bottom=4,top=4": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_4_4"
+  },
+  "bottom=4,top=5": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_4_5"
+  },
+  "bottom=5,top=0": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_5_0"
+  },
+  "bottom=5,top=1": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_5_1"
+  },
+  "bottom=5,top=2": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_5_2"
+  },
+  "bottom=5,top=3": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_5_3"
+  },
+  "bottom=5,top=4": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_5_4"
+  },
+  "bottom=5,top=5": {
+   "model": "ultra_palms:block/foxtail_palm_trunk_5_5"
+  }
+ }
+}

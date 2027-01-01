@@ -1,0 +1,6 @@
+{
+ "type": "neoforge:add_features",
+ "biomes": "#minecraft:is_beach",
+ "features": "ultra_palms:spindle_palm",
+ "step": "vegetal_decoration"
+}

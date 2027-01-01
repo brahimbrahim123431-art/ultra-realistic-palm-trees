@@ -4,7 +4,9 @@ public enum Species {
     DATE("date", 2, 3),
     COCONUT("coconut", 3, 4),
     DOUM("doum", 2, 2),
-    BISMARCK("bismarck", 2, 2);
+    BISMARCK("bismarck", 2, 2),
+    FOXTAIL("foxtail", 2, 2),
+    SPINDLE("spindle", 2, 2);
 
     public final String id;
     public final int youngHeight;

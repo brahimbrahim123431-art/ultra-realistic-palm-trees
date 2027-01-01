@@ -23,6 +23,7 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
     private static final ResourceLocation LEAFLET = texture("leaflet");
     private static final ResourceLocation COCONUT = texture("coconut_frond");
     private static final ResourceLocation HEART = texture("crown_heart");
+    private static final ResourceLocation SHAFT = texture("shaft");
     private static final ResourceLocation DOUM_BARK =
             ResourceLocation.fromNamespaceAndPath(UltraPalms.MODID, "textures/block/doum_bark.png");
 
@@ -57,6 +58,17 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
         float time = Mesh.time(level, crown.getBlockPos(), partialTick);
         Vec3 centre = new Vec3(0.5, 0.35, 0.5);
         int skip = Mesh.detail(crown.getBlockPos());
+        if (block.species == Species.FOXTAIL || block.species == Species.SPINDLE) {
+            Mesh shaft = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(SHAFT)), pose.last(), light, overlay);
+            ShaftCrown.shaft(shaft, scale);
+            Mesh leaves = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(LEAFLET)), pose.last(), light, overlay);
+            if (block.species == Species.FOXTAIL) {
+                ShaftCrown.foxtail(leaves, scale, time, wind, skip);
+            } else {
+                ShaftCrown.spindle(leaves, scale, time, wind, skip);
+            }
+            return;
+        }
         if (block.species == Species.BISMARCK) {
             Mesh head = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(HEART)), pose.last(), light, overlay);
             head.ellipsoid(centre, 0.46 * scale, 0.6 * scale, 0xCFC8B8, 7, 12);

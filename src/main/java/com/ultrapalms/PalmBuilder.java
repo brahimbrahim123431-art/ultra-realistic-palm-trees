@@ -16,6 +16,8 @@ public final class PalmBuilder {
             case COCONUT -> UltraPalms.COCONUT_TRUNK.get();
             case DOUM -> UltraPalms.DOUM_TRUNK.get();
             case BISMARCK -> UltraPalms.BISMARCK_TRUNK.get();
+            case FOXTAIL -> UltraPalms.FOXTAIL_TRUNK.get();
+            case SPINDLE -> UltraPalms.SPINDLE_TRUNK.get();
         };
         return block.defaultBlockState().setValue(TrunkBlock.NATURAL, true);
     }
@@ -26,6 +28,8 @@ public final class PalmBuilder {
             case COCONUT -> UltraPalms.COCONUT_CROWN.get();
             case DOUM -> UltraPalms.DOUM_CROWN.get();
             case BISMARCK -> UltraPalms.BISMARCK_CROWN.get();
+            case FOXTAIL -> UltraPalms.FOXTAIL_CROWN.get();
+            case SPINDLE -> UltraPalms.SPINDLE_CROWN.get();
         };
     }
 
@@ -54,19 +58,35 @@ public final class PalmBuilder {
         Direction lean = Direction.from2DDataValue(Math.floorMod(base.getX() * 31 + base.getZ() * 17, 4));
         for (int y = 0; y < height; y++) {
             int bend = height >= 6 ? Math.max(0, y - (height - 5)) : 0;
-            level.setBlock(base.above(y), trunk(species).setValue(TrunkBlock.FACING, lean).setValue(TrunkBlock.BEND, bend), 3);
+            BlockState state = trunk(species).setValue(TrunkBlock.FACING, lean);
+            if (state.getBlock() instanceof ShapedTrunkBlock) {
+                // straight trunk; thickness follows the height within the whole tree
+                state = state.setValue(ShapedTrunkBlock.BOTTOM, thickness(species, y / (double) height))
+                        .setValue(ShapedTrunkBlock.TOP, thickness(species, (y + 1) / (double) height));
+            } else {
+                state = state.setValue(TrunkBlock.BEND, bend);
+            }
+            level.setBlock(base.above(y), state, 3);
         }
+    }
+
+    private static int thickness(Species species, double t) {
+        double level = species == Species.SPINDLE
+                ? 1 + 4 * Math.pow(Math.max(0, Math.sin(Math.PI * t)), 1.3)
+                : 1 + 2.4 * Math.max(0, Math.sin(Math.PI * (0.15 + 0.85 * t)));
+        return (int) Math.round(level);
     }
 
     /** Hangs bunches on the free sides of the top trunk block. */
     public static void addFruit(LevelAccessor level, BlockPos top, Species species, RandomSource random, int age) {
-        // The Bismarck palm bears nothing worth picking.
-        if (species == Species.BISMARCK) {
+        // The Bismarck and spindle palms bear nothing worth picking.
+        if (species == Species.BISMARCK || species == Species.SPINDLE) {
             return;
         }
         FruitBlock fruit = switch (species) {
             case DATE -> UltraPalms.DATE_CLUSTER.get();
             case COCONUT -> UltraPalms.COCONUT_CLUSTER.get();
+            case FOXTAIL -> UltraPalms.FOXTAIL_CLUSTER.get();
             default -> UltraPalms.DOUM_CLUSTER.get();
         };
         for (Direction side : Direction.Plane.HORIZONTAL) {

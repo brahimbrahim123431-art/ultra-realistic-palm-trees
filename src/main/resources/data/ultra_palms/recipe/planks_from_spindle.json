@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "ultra_palms:spindle_palm_trunk"
+  }
+ ],
+ "result": {
+  "id": "ultra_palms:palm_planks",
+  "count": 4
+ }
+}

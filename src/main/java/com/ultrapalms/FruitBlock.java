@@ -105,6 +105,7 @@ public class FruitBlock extends BaseEntityBlock {
         ItemStack fruit = switch (species) {
             case DATE -> new ItemStack(UltraPalms.DATES.get(), 4 + level.random.nextInt(4));
             case COCONUT -> new ItemStack(UltraPalms.COCONUT.get(), 2 + level.random.nextInt(2));
+            case FOXTAIL -> new ItemStack(UltraPalms.FOXTAIL_FRUIT.get(), 2 + level.random.nextInt(3));
             default -> new ItemStack(UltraPalms.DOUM_FRUIT.get(), 3 + level.random.nextInt(3));
         };
         Block.popResource(level, dropAt, fruit);

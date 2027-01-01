@@ -18,5 +18,13 @@
  "block.ultra_palms.bismarck_palm_crown": "رأس نخلة بسمارك",
  "block.ultra_palms.doum_cluster": "عنقود الدوم",
  "block.ultra_palms.doum_palm_sapling": "شتلة الدوم",
- "block.ultra_palms.bismarck_palm_sapling": "شتلة نخلة بسمارك"
+ "block.ultra_palms.bismarck_palm_sapling": "شتلة نخلة بسمارك",
+ "item.ultra_palms.foxtail_fruit": "ثمرة ذيل الثعلب",
+ "block.ultra_palms.foxtail_palm_trunk": "جذع نخلة ذيل الثعلب",
+ "block.ultra_palms.spindle_palm_trunk": "جذع نخلة المغزل",
+ "block.ultra_palms.foxtail_palm_crown": "رأس نخلة ذيل الثعلب",
+ "block.ultra_palms.spindle_palm_crown": "رأس نخلة المغزل",
+ "block.ultra_palms.foxtail_cluster": "عنقود ذيل الثعلب",
+ "block.ultra_palms.foxtail_palm_sapling": "شتلة ذيل الثعلب",
+ "block.ultra_palms.spindle_palm_sapling": "شتلة نخلة المغزل"
 }

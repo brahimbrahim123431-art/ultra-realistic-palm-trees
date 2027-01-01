@@ -116,4 +116,28 @@ public class PalmTests {
     public static void bismarckPalmGrowsAndFalls(GameTestHelper helper) {
         plantAndGrow(helper, UltraPalms.BISMARCK_SAPLING.get(), Species.BISMARCK, UltraPalms.BISMARCK_CROWN.get());
     }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void foxtailPalmGrowsAndFalls(GameTestHelper helper) {
+        plantAndGrow(helper, UltraPalms.FOXTAIL_SAPLING.get(), Species.FOXTAIL, UltraPalms.FOXTAIL_CROWN.get());
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void spindlePalmGrowsAndFalls(GameTestHelper helper) {
+        plantAndGrow(helper, UltraPalms.SPINDLE_SAPLING.get(), Species.SPINDLE, UltraPalms.SPINDLE_CROWN.get());
+    }
+
+    @GameTest(template = "empty")
+    public static void spindleTrunkIsSwollenInTheMiddle(GameTestHelper helper) {
+        helper.setBlock(BASE.below(), Blocks.DIRT);
+        ServerLevel level = helper.getLevel();
+        PalmBuilder.build(level, helper.absolutePos(BASE), Species.SPINDLE, 8, 3, level.random);
+        int low = helper.getBlockState(BASE).getValue(ShapedTrunkBlock.BOTTOM);
+        int middle = helper.getBlockState(BASE.above(4)).getValue(ShapedTrunkBlock.BOTTOM);
+        int high = helper.getBlockState(BASE.above(7)).getValue(ShapedTrunkBlock.TOP);
+        if (middle <= low || middle <= high) {
+            helper.fail("spindle trunk is not swollen: " + low + " " + middle + " " + high);
+        }
+        helper.succeed();
+    }
 }

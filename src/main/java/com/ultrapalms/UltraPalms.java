@@ -67,7 +67,22 @@ public class UltraPalms {
     public static final DeferredBlock<PalmSaplingBlock> BISMARCK_SAPLING = BLOCKS.register("bismarck_palm_sapling",
             () -> new PalmSaplingBlock(plant().noCollission().instabreak().randomTicks(), Species.BISMARCK));
 
+    public static final DeferredItem<Item> FOXTAIL_FRUIT = ITEMS.registerSimpleItem("foxtail_fruit", new Item.Properties());
+    public static final DeferredBlock<TrunkBlock> FOXTAIL_TRUNK = BLOCKS.register("foxtail_palm_trunk", () -> new ShapedTrunkBlock(wood().noOcclusion()));
+    public static final DeferredBlock<TrunkBlock> SPINDLE_TRUNK = BLOCKS.register("spindle_palm_trunk", () -> new ShapedTrunkBlock(wood().noOcclusion()));
+    public static final DeferredBlock<CrownBlock> FOXTAIL_CROWN = BLOCKS.register("foxtail_palm_crown", () -> new CrownBlock(plant(), Species.FOXTAIL));
+    public static final DeferredBlock<CrownBlock> SPINDLE_CROWN = BLOCKS.register("spindle_palm_crown", () -> new CrownBlock(plant(), Species.SPINDLE));
+    public static final DeferredBlock<FruitBlock> FOXTAIL_CLUSTER = BLOCKS.register("foxtail_cluster", () -> new FruitBlock(plant().randomTicks(), Species.FOXTAIL));
+    public static final DeferredBlock<PalmSaplingBlock> FOXTAIL_SAPLING = BLOCKS.register("foxtail_palm_sapling",
+            () -> new PalmSaplingBlock(plant().noCollission().instabreak().randomTicks(), Species.FOXTAIL));
+    public static final DeferredBlock<PalmSaplingBlock> SPINDLE_SAPLING = BLOCKS.register("spindle_palm_sapling",
+            () -> new PalmSaplingBlock(plant().noCollission().instabreak().randomTicks(), Species.SPINDLE));
+
     static {
+        ITEMS.registerSimpleBlockItem(FOXTAIL_TRUNK);
+        ITEMS.registerSimpleBlockItem(SPINDLE_TRUNK);
+        ITEMS.registerSimpleBlockItem(FOXTAIL_SAPLING);
+        ITEMS.registerSimpleBlockItem(SPINDLE_SAPLING);
         ITEMS.registerSimpleBlockItem(DOUM_TRUNK);
         ITEMS.registerSimpleBlockItem(BISMARCK_TRUNK);
         ITEMS.registerSimpleBlockItem(DOUM_SAPLING);
@@ -80,15 +95,19 @@ public class UltraPalms {
     }
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrownBlockEntity>> CROWN_ENTITY = BLOCK_ENTITIES.register("crown",
-            () -> BlockEntityType.Builder.of(CrownBlockEntity::new, DATE_CROWN.get(), COCONUT_CROWN.get(), DOUM_CROWN.get(), BISMARCK_CROWN.get()).build(null));
+            () -> BlockEntityType.Builder.of(CrownBlockEntity::new, DATE_CROWN.get(), COCONUT_CROWN.get(), DOUM_CROWN.get(), BISMARCK_CROWN.get(),
+                    FOXTAIL_CROWN.get(), SPINDLE_CROWN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FruitBlockEntity>> FRUIT_ENTITY = BLOCK_ENTITIES.register("fruit",
-            () -> BlockEntityType.Builder.of(FruitBlockEntity::new, DATE_CLUSTER.get(), COCONUT_CLUSTER.get(), DOUM_CLUSTER.get()).build(null));
+            () -> BlockEntityType.Builder.of(FruitBlockEntity::new, DATE_CLUSTER.get(), COCONUT_CLUSTER.get(), DOUM_CLUSTER.get(), FOXTAIL_CLUSTER.get()).build(null));
 
     public static final DeferredHolder<Feature<?>, PalmFeature> DATE_FEATURE = FEATURES.register("date_palm", () -> new PalmFeature(Species.DATE));
     public static final DeferredHolder<Feature<?>, PalmFeature> COCONUT_FEATURE = FEATURES.register("coconut_palm", () -> new PalmFeature(Species.COCONUT));
 
     public static final DeferredHolder<Feature<?>, PalmFeature> DOUM_FEATURE = FEATURES.register("doum_palm", () -> new PalmFeature(Species.DOUM));
     public static final DeferredHolder<Feature<?>, PalmFeature> BISMARCK_FEATURE = FEATURES.register("bismarck_palm", () -> new PalmFeature(Species.BISMARCK));
+
+    public static final DeferredHolder<Feature<?>, PalmFeature> FOXTAIL_FEATURE = FEATURES.register("foxtail_palm", () -> new PalmFeature(Species.FOXTAIL));
+    public static final DeferredHolder<Feature<?>, PalmFeature> SPINDLE_FEATURE = FEATURES.register("spindle_palm", () -> new PalmFeature(Species.SPINDLE));
 
     static {
         TABS.register("palms", () -> CreativeModeTab.builder()
