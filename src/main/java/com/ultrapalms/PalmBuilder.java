@@ -11,8 +11,22 @@ public final class PalmBuilder {
     }
 
     public static BlockState trunk(Species species) {
-        TrunkBlock block = species == Species.DATE ? UltraPalms.DATE_TRUNK.get() : UltraPalms.COCONUT_TRUNK.get();
+        TrunkBlock block = switch (species) {
+            case DATE -> UltraPalms.DATE_TRUNK.get();
+            case COCONUT -> UltraPalms.COCONUT_TRUNK.get();
+            case DOUM -> UltraPalms.DOUM_TRUNK.get();
+            case BISMARCK -> UltraPalms.BISMARCK_TRUNK.get();
+        };
         return block.defaultBlockState().setValue(TrunkBlock.NATURAL, true);
+    }
+
+    public static CrownBlock crown(Species species) {
+        return switch (species) {
+            case DATE -> UltraPalms.DATE_CROWN.get();
+            case COCONUT -> UltraPalms.COCONUT_CROWN.get();
+            case DOUM -> UltraPalms.DOUM_CROWN.get();
+            case BISMARCK -> UltraPalms.BISMARCK_CROWN.get();
+        };
     }
 
     /** True if the blocks above the base are free. */
@@ -27,7 +41,7 @@ public final class PalmBuilder {
 
     public static void build(LevelAccessor level, BlockPos base, Species species, int height, int size, RandomSource random) {
         column(level, base, species, height);
-        CrownBlock crown = species == Species.DATE ? UltraPalms.DATE_CROWN.get() : UltraPalms.COCONUT_CROWN.get();
+        CrownBlock crown = crown(species);
         level.setBlock(base.above(height), crown.defaultBlockState().setValue(CrownBlock.SIZE, size), 3);
         if (size == 3) {
             addFruit(level, base.above(height - 1), species, random, random.nextInt(3));
@@ -46,7 +60,15 @@ public final class PalmBuilder {
 
     /** Hangs bunches on the free sides of the top trunk block. */
     public static void addFruit(LevelAccessor level, BlockPos top, Species species, RandomSource random, int age) {
-        FruitBlock fruit = species == Species.DATE ? UltraPalms.DATE_CLUSTER.get() : UltraPalms.COCONUT_CLUSTER.get();
+        // The Bismarck palm bears nothing worth picking.
+        if (species == Species.BISMARCK) {
+            return;
+        }
+        FruitBlock fruit = switch (species) {
+            case DATE -> UltraPalms.DATE_CLUSTER.get();
+            case COCONUT -> UltraPalms.COCONUT_CLUSTER.get();
+            default -> UltraPalms.DOUM_CLUSTER.get();
+        };
         for (Direction side : Direction.Plane.HORIZONTAL) {
             BlockPos pos = top.relative(side);
             if (level.getBlockState(pos).isAir() && random.nextInt(4) != 0) {

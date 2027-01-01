@@ -102,9 +102,11 @@ public class FruitBlock extends BaseEntityBlock {
 
     /** Drops the ripe fruit at dropAt and starts the bunch over. */
     public void harvest(BlockState state, Level level, BlockPos pos, BlockPos dropAt) {
-        ItemStack fruit = species == Species.DATE
-                ? new ItemStack(UltraPalms.DATES.get(), 4 + level.random.nextInt(4))
-                : new ItemStack(UltraPalms.COCONUT.get(), 2 + level.random.nextInt(2));
+        ItemStack fruit = switch (species) {
+            case DATE -> new ItemStack(UltraPalms.DATES.get(), 4 + level.random.nextInt(4));
+            case COCONUT -> new ItemStack(UltraPalms.COCONUT.get(), 2 + level.random.nextInt(2));
+            default -> new ItemStack(UltraPalms.DOUM_FRUIT.get(), 3 + level.random.nextInt(3));
+        };
         Block.popResource(level, dropAt, fruit);
         level.playSound(null, dropAt, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 1.0F);
         level.setBlock(pos, state.setValue(AGE, 0), 2);

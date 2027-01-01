@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -22,6 +23,8 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
     private static final ResourceLocation LEAFLET = texture("leaflet");
     private static final ResourceLocation COCONUT = texture("coconut_frond");
     private static final ResourceLocation HEART = texture("crown_heart");
+    private static final ResourceLocation DOUM_BARK =
+            ResourceLocation.fromNamespaceAndPath(UltraPalms.MODID, "textures/block/doum_bark.png");
 
     public CrownRenderer(BlockEntityRendererProvider.Context context) {
     }
@@ -53,6 +56,26 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
         float wind = Mesh.wind(level, partialTick);
         float time = Mesh.time(level, crown.getBlockPos(), partialTick);
         Vec3 centre = new Vec3(0.5, 0.35, 0.5);
+        int skip = Mesh.detail(crown.getBlockPos());
+        if (block.species == Species.BISMARCK) {
+            Mesh head = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(HEART)), pose.last(), light, overlay);
+            head.ellipsoid(centre, 0.46 * scale, 0.6 * scale, 0xCFC8B8, 7, 12);
+            Mesh fans = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(LEAFLET)), pose.last(), light, overlay);
+            FanCrown.crown(fans, centre, 26, 1.5, 2.1, 0xBFDAD6, 0x7E9E9C, scale, time, wind, skip, 1);
+            return;
+        }
+        if (block.species == Species.DOUM) {
+            BlockPos at = crown.getBlockPos();
+            Vec3[][] branches = FanCrown.doumBranches(Math.floorMod(at.getX() * 31 + at.getZ() * 17, 628) / 100.0, scale);
+            Mesh bark = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(DOUM_BARK)), pose.last(), light, overlay);
+            FanCrown.branches(bark, branches, scale);
+            Mesh fans = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(LEAFLET)), pose.last(), light, overlay);
+            for (int i = 2; i < branches.length; i++) {
+                Vec3 end = branches[i][branches[i].length - 1];
+                FanCrown.crown(fans, end, 13, 0.75, 1.15, 0xA3C25C, 0x69853C, scale, time, wind, skip, i);
+            }
+            return;
+        }
         if (date) {
             Mesh head = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(HEART)), pose.last(), light, overlay);
             DateCrownModel.heart(head, centre, scale);

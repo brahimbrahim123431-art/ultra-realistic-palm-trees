@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "minecraft:wheat_seeds"
+  },
+  {
+   "item": "minecraft:light_blue_dye"
+  },
+  {
+   "item": "minecraft:bone_meal"
+  }
+ ],
+ "result": {
+  "id": "ultra_palms:bismarck_palm_sapling",
+  "count": 1
+ }
+}

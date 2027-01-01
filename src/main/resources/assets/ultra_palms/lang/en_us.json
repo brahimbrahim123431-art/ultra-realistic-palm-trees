@@ -10,5 +10,13 @@
  "block.ultra_palms.coconut_cluster": "Coconut Cluster",
  "block.ultra_palms.date_palm_sapling": "Date Palm Sapling",
  "block.ultra_palms.coconut_palm_sapling": "Coconut Palm Sapling",
- "itemGroup.ultra_palms": "Ultra Realistic Palm Trees"
+ "itemGroup.ultra_palms": "Ultra Realistic Palm Trees",
+ "item.ultra_palms.doum_fruit": "Doum Fruit",
+ "block.ultra_palms.doum_palm_trunk": "Doum Palm Trunk",
+ "block.ultra_palms.bismarck_palm_trunk": "Bismarck Palm Trunk",
+ "block.ultra_palms.doum_palm_crown": "Doum Palm Crown",
+ "block.ultra_palms.bismarck_palm_crown": "Bismarck Palm Crown",
+ "block.ultra_palms.doum_cluster": "Doum Cluster",
+ "block.ultra_palms.doum_palm_sapling": "Doum Palm Sapling",
+ "block.ultra_palms.bismarck_palm_sapling": "Bismarck Palm Sapling"
 }

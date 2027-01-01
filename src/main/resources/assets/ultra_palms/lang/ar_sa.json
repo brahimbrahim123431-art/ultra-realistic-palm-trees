@@ -10,5 +10,13 @@
  "block.ultra_palms.coconut_cluster": "عنقود جوز الهند",
  "block.ultra_palms.date_palm_sapling": "فسيلة نخلة التمر",
  "block.ultra_palms.coconut_palm_sapling": "شتلة جوز الهند",
- "itemGroup.ultra_palms": "النخيل الواقعي"
+ "itemGroup.ultra_palms": "النخيل الواقعي",
+ "item.ultra_palms.doum_fruit": "ثمرة الدوم",
+ "block.ultra_palms.doum_palm_trunk": "جذع نخلة الدوم",
+ "block.ultra_palms.bismarck_palm_trunk": "جذع نخلة بسمارك",
+ "block.ultra_palms.doum_palm_crown": "رأس نخلة الدوم",
+ "block.ultra_palms.bismarck_palm_crown": "رأس نخلة بسمارك",
+ "block.ultra_palms.doum_cluster": "عنقود الدوم",
+ "block.ultra_palms.doum_palm_sapling": "شتلة الدوم",
+ "block.ultra_palms.bismarck_palm_sapling": "شتلة نخلة بسمارك"
 }

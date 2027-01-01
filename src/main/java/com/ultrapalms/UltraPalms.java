@@ -55,7 +55,23 @@ public class UltraPalms {
     public static final DeferredBlock<PalmSaplingBlock> COCONUT_SAPLING = BLOCKS.register("coconut_palm_sapling",
             () -> new PalmSaplingBlock(plant().noCollission().instabreak().randomTicks(), Species.COCONUT));
 
+    public static final DeferredItem<Item> DOUM_FRUIT = ITEMS.registerSimpleItem("doum_fruit",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4F).build()));
+    public static final DeferredBlock<TrunkBlock> DOUM_TRUNK = BLOCKS.register("doum_palm_trunk", () -> new TrunkBlock(wood().noOcclusion(), 10));
+    public static final DeferredBlock<TrunkBlock> BISMARCK_TRUNK = BLOCKS.register("bismarck_palm_trunk", () -> new TrunkBlock(wood().noOcclusion(), 12));
+    public static final DeferredBlock<CrownBlock> DOUM_CROWN = BLOCKS.register("doum_palm_crown", () -> new CrownBlock(plant(), Species.DOUM));
+    public static final DeferredBlock<CrownBlock> BISMARCK_CROWN = BLOCKS.register("bismarck_palm_crown", () -> new CrownBlock(plant(), Species.BISMARCK));
+    public static final DeferredBlock<FruitBlock> DOUM_CLUSTER = BLOCKS.register("doum_cluster", () -> new FruitBlock(plant().randomTicks(), Species.DOUM));
+    public static final DeferredBlock<PalmSaplingBlock> DOUM_SAPLING = BLOCKS.register("doum_palm_sapling",
+            () -> new PalmSaplingBlock(plant().noCollission().instabreak().randomTicks(), Species.DOUM));
+    public static final DeferredBlock<PalmSaplingBlock> BISMARCK_SAPLING = BLOCKS.register("bismarck_palm_sapling",
+            () -> new PalmSaplingBlock(plant().noCollission().instabreak().randomTicks(), Species.BISMARCK));
+
     static {
+        ITEMS.registerSimpleBlockItem(DOUM_TRUNK);
+        ITEMS.registerSimpleBlockItem(BISMARCK_TRUNK);
+        ITEMS.registerSimpleBlockItem(DOUM_SAPLING);
+        ITEMS.registerSimpleBlockItem(BISMARCK_SAPLING);
         ITEMS.registerSimpleBlockItem(DATE_TRUNK);
         ITEMS.registerSimpleBlockItem(COCONUT_TRUNK);
         ITEMS.registerSimpleBlockItem(PLANKS);
@@ -64,12 +80,15 @@ public class UltraPalms {
     }
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrownBlockEntity>> CROWN_ENTITY = BLOCK_ENTITIES.register("crown",
-            () -> BlockEntityType.Builder.of(CrownBlockEntity::new, DATE_CROWN.get(), COCONUT_CROWN.get()).build(null));
+            () -> BlockEntityType.Builder.of(CrownBlockEntity::new, DATE_CROWN.get(), COCONUT_CROWN.get(), DOUM_CROWN.get(), BISMARCK_CROWN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FruitBlockEntity>> FRUIT_ENTITY = BLOCK_ENTITIES.register("fruit",
-            () -> BlockEntityType.Builder.of(FruitBlockEntity::new, DATE_CLUSTER.get(), COCONUT_CLUSTER.get()).build(null));
+            () -> BlockEntityType.Builder.of(FruitBlockEntity::new, DATE_CLUSTER.get(), COCONUT_CLUSTER.get(), DOUM_CLUSTER.get()).build(null));
 
     public static final DeferredHolder<Feature<?>, PalmFeature> DATE_FEATURE = FEATURES.register("date_palm", () -> new PalmFeature(Species.DATE));
     public static final DeferredHolder<Feature<?>, PalmFeature> COCONUT_FEATURE = FEATURES.register("coconut_palm", () -> new PalmFeature(Species.COCONUT));
+
+    public static final DeferredHolder<Feature<?>, PalmFeature> DOUM_FEATURE = FEATURES.register("doum_palm", () -> new PalmFeature(Species.DOUM));
+    public static final DeferredHolder<Feature<?>, PalmFeature> BISMARCK_FEATURE = FEATURES.register("bismarck_palm", () -> new PalmFeature(Species.BISMARCK));
 
     static {
         TABS.register("palms", () -> CreativeModeTab.builder()

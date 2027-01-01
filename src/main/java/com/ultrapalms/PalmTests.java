@@ -106,4 +106,14 @@ public class PalmTests {
         }
         helper.succeed();
     }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void doumPalmGrowsAndFalls(GameTestHelper helper) {
+        plantAndGrow(helper, UltraPalms.DOUM_SAPLING.get(), Species.DOUM, UltraPalms.DOUM_CROWN.get());
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void bismarckPalmGrowsAndFalls(GameTestHelper helper) {
+        plantAndGrow(helper, UltraPalms.BISMARCK_SAPLING.get(), Species.BISMARCK, UltraPalms.BISMARCK_CROWN.get());
+    }
 }
