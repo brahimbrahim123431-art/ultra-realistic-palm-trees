@@ -60,6 +60,15 @@ final class FanCrown {
         }
     }
 
+    /** Dead leaves hanging against the trunk. */
+    static void skirt(Mesh mesh, Vec3 centre, int count, double stalk, double blade, int colour,
+                      double scale, float time, float wind, int skip) {
+        for (int i = 0; i < count; i++) {
+            double lift = -1.05 + DateCrownModel.jitter(700 + i) * 0.15;
+            fan(mesh, centre, i * 2.39996 + 1, lift, stalk * scale, blade * scale, colour, 700 + i, time, wind, skip);
+        }
+    }
+
     private static void fan(Mesh mesh, Vec3 root, double yaw, double lift, double stalk, double blade, int colour,
                             int seed, float time, float wind, int skip) {
         Vec3 flat = new Vec3(Math.cos(yaw), 0, Math.sin(yaw));

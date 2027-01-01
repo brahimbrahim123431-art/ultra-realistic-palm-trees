@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "age=0": {
+   "model": "ultra_palms:block/windmill_palm_sapling_0"
+  },
+  "age=1": {
+   "model": "ultra_palms:block/windmill_palm_sapling_1"
+  },
+  "age=2": {
+   "model": "ultra_palms:block/windmill_palm_sapling_2"
+  }
+ }
+}

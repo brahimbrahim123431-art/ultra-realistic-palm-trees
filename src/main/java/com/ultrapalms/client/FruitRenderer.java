@@ -56,7 +56,12 @@ public class FruitRenderer implements BlockEntityRenderer<FruitBlockEntity> {
         Vec3 bunch = new Vec3(0.5, 0.55, 0.5).subtract(out.scale(0.15)).add(side.scale(swing));
         Mesh mesh = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(SKIN)), pose.last(), light, overlay);
         if (block.species == Species.DATE) {
-            date(mesh, out, side.scale(swing), age, Mesh.detail(fruit.getBlockPos()));
+            date(mesh, out, side.scale(swing), DATE_COLOURS[age], 0.04 + 0.008 * age, 1.68, Mesh.detail(fruit.getBlockPos()));
+            return;
+        }
+        if (block.species == Species.WINDMILL) {
+            // small round drupes: yellow, ripening to blue-black
+            date(mesh, out, side.scale(swing), WINDMILL_COLOURS[age], 0.038 + 0.006 * age, 1.05, Mesh.detail(fruit.getBlockPos()));
             return;
         }
         boolean doum = block.species == Species.DOUM;
@@ -80,8 +85,13 @@ public class FruitRenderer implements BlockEntityRenderer<FruitBlockEntity> {
             {0xE0A72E, 0xD08F22, 0xE8BC45, 0xC77F1E, 0xDA9C2A},
             {0xA92F16, 0xC2451A, 0x8E2412, 0x7A3413, 0xD0621F}};
 
+    private static final int[][] WINDMILL_COLOURS = {
+            {0x9DAA3C, 0xB0B846, 0x8A9A34, 0xBCC052, 0x93A238},
+            {0xE2C23A, 0xD4B030, 0xEDD255, 0xC9A428, 0xDDBB36},
+            {0x2C3458, 0x3A4570, 0x1E2440, 0x465078, 0x262C4C}};
+
     /** A heavy bunch of individual dates on an arching orange stalk. */
-    private static void date(Mesh mesh, Vec3 out, Vec3 swing, int age, int skip) {
+    private static void date(Mesh mesh, Vec3 out, Vec3 swing, int[] colours, double base, double stretch, int skip) {
         Vec3 side = new Vec3(-out.z, 0, out.x);
         Vec3 anchor = new Vec3(0.5, 1.3, 0.5).subtract(out.scale(0.75));
         Vec3 centre = new Vec3(0.5, 0.9, 0.5).add(out.scale(0.5)).add(swing);
@@ -99,8 +109,8 @@ public class FruitRenderer implements BlockEntityRenderer<FruitBlockEntity> {
             double d = i / 130.0;
             double r = (0.06 + 0.3 * Math.sin(Math.PI * (d * 0.78 + 0.14))) * (0.55 + 0.45 * Math.abs(DateCrownModel.jitter(i + 2)));
             Vec3 p = centre.add(Math.cos(a) * r, 0.22 - d * 0.85, Math.sin(a) * r);
-            double size = (0.04 + 0.008 * age) * (skip == 1 ? 1.0 : 1.35);
-            mesh.ellipsoid(p, size, size * 1.68, DATE_COLOURS[age][i % 5], 4, 6);
+            double size = base * (skip == 1 ? 1.0 : 1.35);
+            mesh.ellipsoid(p, size, size * stretch, colours[i % 5], 4, 6);
         }
     }
 

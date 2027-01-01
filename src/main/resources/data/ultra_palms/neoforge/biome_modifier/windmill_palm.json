@@ -1,0 +1,6 @@
+{
+ "type": "neoforge:add_features",
+ "biomes": "#minecraft:is_forest",
+ "features": "ultra_palms:windmill_palm",
+ "step": "vegetal_decoration"
+}

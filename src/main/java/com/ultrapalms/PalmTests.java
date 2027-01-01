@@ -140,4 +140,9 @@ public class PalmTests {
         }
         helper.succeed();
     }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void windmillPalmGrowsAndFalls(GameTestHelper helper) {
+        plantAndGrow(helper, UltraPalms.WINDMILL_SAPLING.get(), Species.WINDMILL, UltraPalms.WINDMILL_CROWN.get());
+    }
 }

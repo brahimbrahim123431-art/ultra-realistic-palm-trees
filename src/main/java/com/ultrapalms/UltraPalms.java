@@ -78,7 +78,16 @@ public class UltraPalms {
     public static final DeferredBlock<PalmSaplingBlock> SPINDLE_SAPLING = BLOCKS.register("spindle_palm_sapling",
             () -> new PalmSaplingBlock(plant().noCollission().instabreak().randomTicks(), Species.SPINDLE));
 
+    public static final DeferredItem<Item> WINDMILL_FRUIT = ITEMS.registerSimpleItem("windmill_fruit", new Item.Properties());
+    public static final DeferredBlock<TrunkBlock> WINDMILL_TRUNK = BLOCKS.register("windmill_palm_trunk", () -> new TrunkBlock(wood().noOcclusion(), 9));
+    public static final DeferredBlock<CrownBlock> WINDMILL_CROWN = BLOCKS.register("windmill_palm_crown", () -> new CrownBlock(plant(), Species.WINDMILL));
+    public static final DeferredBlock<FruitBlock> WINDMILL_CLUSTER = BLOCKS.register("windmill_cluster", () -> new FruitBlock(plant().randomTicks(), Species.WINDMILL));
+    public static final DeferredBlock<PalmSaplingBlock> WINDMILL_SAPLING = BLOCKS.register("windmill_palm_sapling",
+            () -> new PalmSaplingBlock(plant().noCollission().instabreak().randomTicks(), Species.WINDMILL));
+
     static {
+        ITEMS.registerSimpleBlockItem(WINDMILL_TRUNK);
+        ITEMS.registerSimpleBlockItem(WINDMILL_SAPLING);
         ITEMS.registerSimpleBlockItem(FOXTAIL_TRUNK);
         ITEMS.registerSimpleBlockItem(SPINDLE_TRUNK);
         ITEMS.registerSimpleBlockItem(FOXTAIL_SAPLING);
@@ -96,9 +105,9 @@ public class UltraPalms {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrownBlockEntity>> CROWN_ENTITY = BLOCK_ENTITIES.register("crown",
             () -> BlockEntityType.Builder.of(CrownBlockEntity::new, DATE_CROWN.get(), COCONUT_CROWN.get(), DOUM_CROWN.get(), BISMARCK_CROWN.get(),
-                    FOXTAIL_CROWN.get(), SPINDLE_CROWN.get()).build(null));
+                    FOXTAIL_CROWN.get(), SPINDLE_CROWN.get(), WINDMILL_CROWN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FruitBlockEntity>> FRUIT_ENTITY = BLOCK_ENTITIES.register("fruit",
-            () -> BlockEntityType.Builder.of(FruitBlockEntity::new, DATE_CLUSTER.get(), COCONUT_CLUSTER.get(), DOUM_CLUSTER.get(), FOXTAIL_CLUSTER.get()).build(null));
+            () -> BlockEntityType.Builder.of(FruitBlockEntity::new, DATE_CLUSTER.get(), COCONUT_CLUSTER.get(), DOUM_CLUSTER.get(), FOXTAIL_CLUSTER.get(), WINDMILL_CLUSTER.get()).build(null));
 
     public static final DeferredHolder<Feature<?>, PalmFeature> DATE_FEATURE = FEATURES.register("date_palm", () -> new PalmFeature(Species.DATE));
     public static final DeferredHolder<Feature<?>, PalmFeature> COCONUT_FEATURE = FEATURES.register("coconut_palm", () -> new PalmFeature(Species.COCONUT));
@@ -108,6 +117,8 @@ public class UltraPalms {
 
     public static final DeferredHolder<Feature<?>, PalmFeature> FOXTAIL_FEATURE = FEATURES.register("foxtail_palm", () -> new PalmFeature(Species.FOXTAIL));
     public static final DeferredHolder<Feature<?>, PalmFeature> SPINDLE_FEATURE = FEATURES.register("spindle_palm", () -> new PalmFeature(Species.SPINDLE));
+
+    public static final DeferredHolder<Feature<?>, PalmFeature> WINDMILL_FEATURE = FEATURES.register("windmill_palm", () -> new PalmFeature(Species.WINDMILL));
 
     static {
         TABS.register("palms", () -> CreativeModeTab.builder()

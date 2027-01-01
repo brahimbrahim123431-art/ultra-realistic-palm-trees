@@ -18,6 +18,7 @@ public final class PalmBuilder {
             case BISMARCK -> UltraPalms.BISMARCK_TRUNK.get();
             case FOXTAIL -> UltraPalms.FOXTAIL_TRUNK.get();
             case SPINDLE -> UltraPalms.SPINDLE_TRUNK.get();
+            case WINDMILL -> UltraPalms.WINDMILL_TRUNK.get();
         };
         return block.defaultBlockState().setValue(TrunkBlock.NATURAL, true);
     }
@@ -30,6 +31,7 @@ public final class PalmBuilder {
             case BISMARCK -> UltraPalms.BISMARCK_CROWN.get();
             case FOXTAIL -> UltraPalms.FOXTAIL_CROWN.get();
             case SPINDLE -> UltraPalms.SPINDLE_CROWN.get();
+            case WINDMILL -> UltraPalms.WINDMILL_CROWN.get();
         };
     }
 
@@ -64,7 +66,8 @@ public final class PalmBuilder {
                 state = state.setValue(ShapedTrunkBlock.BOTTOM, thickness(species, y / (double) height))
                         .setValue(ShapedTrunkBlock.TOP, thickness(species, (y + 1) / (double) height));
             } else {
-                state = state.setValue(TrunkBlock.BEND, bend);
+                // windmill palms grow straight
+                state = state.setValue(TrunkBlock.BEND, species == Species.WINDMILL ? 0 : bend);
             }
             level.setBlock(base.above(y), state, 3);
         }
@@ -87,6 +90,7 @@ public final class PalmBuilder {
             case DATE -> UltraPalms.DATE_CLUSTER.get();
             case COCONUT -> UltraPalms.COCONUT_CLUSTER.get();
             case FOXTAIL -> UltraPalms.FOXTAIL_CLUSTER.get();
+            case WINDMILL -> UltraPalms.WINDMILL_CLUSTER.get();
             default -> UltraPalms.DOUM_CLUSTER.get();
         };
         for (Direction side : Direction.Plane.HORIZONTAL) {

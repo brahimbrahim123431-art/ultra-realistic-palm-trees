@@ -26,5 +26,10 @@
  "block.ultra_palms.spindle_palm_crown": "Spindle Palm Crown",
  "block.ultra_palms.foxtail_cluster": "Foxtail Cluster",
  "block.ultra_palms.foxtail_palm_sapling": "Foxtail Palm Sapling",
- "block.ultra_palms.spindle_palm_sapling": "Spindle Palm Sapling"
+ "block.ultra_palms.spindle_palm_sapling": "Spindle Palm Sapling",
+ "item.ultra_palms.windmill_fruit": "Windmill Palm Fruit",
+ "block.ultra_palms.windmill_palm_trunk": "Windmill Palm Trunk",
+ "block.ultra_palms.windmill_palm_crown": "Windmill Palm Crown",
+ "block.ultra_palms.windmill_cluster": "Windmill Palm Cluster",
+ "block.ultra_palms.windmill_palm_sapling": "Windmill Palm Sapling"
 }

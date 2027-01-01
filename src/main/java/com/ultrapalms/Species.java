@@ -6,7 +6,8 @@ public enum Species {
     DOUM("doum", 2, 2),
     BISMARCK("bismarck", 2, 2),
     FOXTAIL("foxtail", 2, 2),
-    SPINDLE("spindle", 2, 2);
+    SPINDLE("spindle", 2, 2),
+    WINDMILL("windmill", 3, 2);
 
     public final String id;
     public final int youngHeight;

@@ -26,5 +26,10 @@
  "block.ultra_palms.spindle_palm_crown": "رأس نخلة المغزل",
  "block.ultra_palms.foxtail_cluster": "عنقود ذيل الثعلب",
  "block.ultra_palms.foxtail_palm_sapling": "شتلة ذيل الثعلب",
- "block.ultra_palms.spindle_palm_sapling": "شتلة نخلة المغزل"
+ "block.ultra_palms.spindle_palm_sapling": "شتلة نخلة المغزل",
+ "item.ultra_palms.windmill_fruit": "ثمار طاحونة الهواء",
+ "block.ultra_palms.windmill_palm_trunk": "جذع نخلة طاحونة الهواء",
+ "block.ultra_palms.windmill_palm_crown": "رأس نخلة طاحونة الهواء",
+ "block.ultra_palms.windmill_cluster": "عنقود طاحونة الهواء",
+ "block.ultra_palms.windmill_palm_sapling": "شتلة طاحونة الهواء"
 }

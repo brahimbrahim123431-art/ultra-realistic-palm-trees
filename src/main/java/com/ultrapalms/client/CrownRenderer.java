@@ -76,6 +76,16 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
             FanCrown.crown(fans, centre, 26, 1.5, 2.1, 0xBFDAD6, 0x7E9E9C, scale, time, wind, skip, 1);
             return;
         }
+        if (block.species == Species.WINDMILL) {
+            Mesh head = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(HEART)), pose.last(), light, overlay);
+            head.ellipsoid(centre.add(0, -0.15 * scale, 0), 0.38 * scale, 0.7 * scale, 0x9A7550, 7, 12);
+            Mesh fans = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(LEAFLET)), pose.last(), light, overlay);
+            FanCrown.crown(fans, centre, 30, 1.15, 1.45, 0x7FA84E, 0x40662F, scale, time, wind, skip, 2);
+            if (state.getValue(CrownBlock.SIZE) == 3) {
+                FanCrown.skirt(fans, centre.add(0, -0.4, 0), 8, 0.9, 1.0, 0x9C7E4C, scale, time, wind, skip);
+            }
+            return;
+        }
         if (block.species == Species.DOUM) {
             BlockPos at = crown.getBlockPos();
             Vec3[][] branches = FanCrown.doumBranches(Math.floorMod(at.getX() * 31 + at.getZ() * 17, 628) / 100.0, scale);
