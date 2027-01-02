@@ -210,12 +210,12 @@ final class FanCrown {
      * ({@code fused} of the radius) with a comb of long points around it.
      */
     static void giantLeaves(Mesh mesh, Vec3 centre, int count, double stalk, double radius, double spread, double fused,
-                            int points, int young, int old, int stalkColour, double scale, float time, float wind, int skip) {
+                            int points, double hang, int young, int old, int stalkColour, double scale, float time, float wind, int skip) {
         for (int i = 0; i < count; i++) {
             int seed = 800 + i;
             double age = i / (double) (count - 1);
             double yaw = i * 2.39996;
-            double lift = 1.35 - 1.6 * age + DateCrownModel.jitter(seed) * 0.1;
+            double lift = 1.35 - hang * age + DateCrownModel.jitter(seed) * 0.1;
             double length = (1 + 0.1 * DateCrownModel.jitter(seed + 3)) * (0.82 + 0.18 * Math.sin(Math.PI * age)) * scale;
             int colour = mix(mix(young, old, age), 0x0A1A10, i % 3 == 2 ? 0.18 : 0);
 
@@ -227,7 +227,8 @@ final class FanCrown {
             tube(mesh, centre, hub, 0.11 * scale, 0.05 * scale, 6, stalkColour);
 
             // the blade turns up at the end of its stalk and shows its face
-            double turned = Math.min(1.5, lift + 0.25) + Math.sin(time * 0.08 + seed) * 0.03 * wind;
+            // the lowest leaves hang, so that their whole face is seen from the side
+            double turned = Math.min(1.5, lift < 0 ? lift * 1.8 + 0.25 : lift + 0.25) + Math.sin(time * 0.08 + seed) * 0.03 * wind;
             Vec3 ahead = flat.scale(Math.cos(turned)).add(0, Math.sin(turned), 0);
             Vec3 normal = side.cross(ahead).normalize();
             if (normal.y < 0) {

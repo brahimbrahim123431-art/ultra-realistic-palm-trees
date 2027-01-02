@@ -120,7 +120,7 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
             head.ellipsoid(centre, 0.55 * scale, 0.8 * scale, 0xC4B48C, 7, 12);
             // the pale streaked texture gives the leaves their silver look
             Mesh leaves = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(DRY_LEAF)), pose.last(), light, overlay);
-            FanCrown.giantLeaves(leaves, centre, 20, 1.5, 1.9, 5.0, 0.76, 52, 0xB6DCD4, 0x739E98, 0xD2E0B8,
+            FanCrown.giantLeaves(leaves, centre, 18, 1.8, 2.5, 4.8, 0.74, 52, 2.1, 0xCCF2FF, 0x90C4D4, 0xD2E0B8,
                     scale, time, wind, skip);
             return;
         }
@@ -128,7 +128,7 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
             Mesh head = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(HEART)), pose.last(), light, overlay);
             head.ellipsoid(centre, 0.65 * scale, 1.0 * scale, 0xD8E0A8, 7, 12);
             Mesh leaves = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(LEAFLET)), pose.last(), light, overlay);
-            FanCrown.giantLeaves(leaves, centre, 22, 2.1, 2.6, 4.5, 0.55, 46, 0xB0DA68, 0x578A34, 0xE2E8B4,
+            FanCrown.giantLeaves(leaves, centre, 20, 2.5, 3.2, 4.3, 0.55, 46, 1.9, 0xB8E270, 0x5C9238, 0xE2E8B4,
                     scale, time, wind, skip);
             return;
         }
