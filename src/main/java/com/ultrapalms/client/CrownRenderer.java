@@ -112,7 +112,7 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
             Mesh dead = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(DRY_LEAF)), pose.last(), light, overlay);
             FanCrown.petticoat(dead, centre, trunk, time, wind, skip);
             Mesh fans = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(LEAFLET)), pose.last(), light, overlay);
-            FanCrown.stiffFans(fans, centre, 34, scale, time, wind, skip);
+            FanCrown.stiffFans(fans, centre, 17, scale, time, wind, skip);
             return;
         }
         if (block.species == Species.DOUM) {
