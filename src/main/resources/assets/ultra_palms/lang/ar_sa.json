@@ -45,5 +45,11 @@
  "block.ultra_palms.spiral_coconut_trunk": "جذع جوز الهند الملتوي",
  "block.ultra_palms.copernicia_palm_trunk": "جذع نخلة التنورة",
  "block.ultra_palms.copernicia_palm_crown": "رأس نخلة التنورة",
- "block.ultra_palms.copernicia_palm_sapling": "شتلة نخلة التنورة"
+ "block.ultra_palms.copernicia_palm_sapling": "شتلة نخلة التنورة",
+ "block.ultra_palms.fallaensis_palm_trunk": "جذع كوبرنيسيا فالا",
+ "block.ultra_palms.fallaensis_palm_crown": "رأس كوبرنيسيا فالا",
+ "block.ultra_palms.fallaensis_palm_sapling": "شتلة كوبرنيسيا فالا",
+ "block.ultra_palms.tahina_palm_trunk": "جذع نخلة تاهينا",
+ "block.ultra_palms.tahina_palm_crown": "رأس نخلة تاهينا",
+ "block.ultra_palms.tahina_palm_sapling": "شتلة نخلة تاهينا"
 }

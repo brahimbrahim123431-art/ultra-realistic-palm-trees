@@ -10,7 +10,9 @@ public enum Species {
     WINDMILL("windmill", 3, 2),
     LICUALA("licuala", 1, 1),
     PAUROTIS("paurotis", 2, 2),
-    COPERNICIA("copernicia", 1, 1);
+    COPERNICIA("copernicia", 1, 1),
+    FALLAENSIS("fallaensis", 2, 2),
+    TAHINA("tahina", 3, 3);
 
     public final String id;
     public final int youngHeight;

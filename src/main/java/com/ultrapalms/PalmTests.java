@@ -235,4 +235,14 @@ public class PalmTests {
     public static void petticoatPalmGrowsAndFalls(GameTestHelper helper) {
         plantAndGrow(helper, UltraPalms.COPERNICIA_SAPLING.get(), Species.COPERNICIA, UltraPalms.COPERNICIA_CROWN.get());
     }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void fallaensisPalmGrowsAndFalls(GameTestHelper helper) {
+        plantAndGrow(helper, UltraPalms.FALLAENSIS_SAPLING.get(), Species.FALLAENSIS, UltraPalms.FALLAENSIS_CROWN.get());
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void tahinaPalmGrowsAndFalls(GameTestHelper helper) {
+        plantAndGrow(helper, UltraPalms.TAHINA_SAPLING.get(), Species.TAHINA, UltraPalms.TAHINA_CROWN.get());
+    }
 }

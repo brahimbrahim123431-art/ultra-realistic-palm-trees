@@ -23,6 +23,8 @@ public final class PalmBuilder {
             case LICUALA -> UltraPalms.LICUALA_TRUNK.get();
             case PAUROTIS -> UltraPalms.PAUROTIS_TRUNK.get();
             case COPERNICIA -> UltraPalms.COPERNICIA_TRUNK.get();
+            case FALLAENSIS -> UltraPalms.FALLAENSIS_TRUNK.get();
+            case TAHINA -> UltraPalms.TAHINA_TRUNK.get();
         };
         return block.defaultBlockState().setValue(TrunkBlock.NATURAL, true);
     }
@@ -39,6 +41,8 @@ public final class PalmBuilder {
             case LICUALA -> UltraPalms.LICUALA_CROWN.get();
             case PAUROTIS -> UltraPalms.PAUROTIS_CROWN.get();
             case COPERNICIA -> UltraPalms.COPERNICIA_CROWN.get();
+            case FALLAENSIS -> UltraPalms.FALLAENSIS_CROWN.get();
+            case TAHINA -> UltraPalms.TAHINA_CROWN.get();
         };
     }
 
@@ -116,11 +120,16 @@ public final class PalmBuilder {
                 state = state.setValue(ShapedTrunkBlock.BOTTOM, thickness(species, y / (double) height))
                         .setValue(ShapedTrunkBlock.TOP, thickness(species, (y + 1) / (double) height));
             } else {
-                // windmill and paurotis palms grow straight
-                state = state.setValue(TrunkBlock.BEND, species == Species.WINDMILL || species == Species.PAUROTIS ? 0 : bend);
+                // windmill, paurotis and the two giant palms grow straight
+                state = state.setValue(TrunkBlock.BEND, straight(species) ? 0 : bend);
             }
             level.setBlock(base.above(y), state, 3);
         }
+    }
+
+    private static boolean straight(Species species) {
+        return species == Species.WINDMILL || species == Species.PAUROTIS
+                || species == Species.FALLAENSIS || species == Species.TAHINA;
     }
 
     private static int thickness(Species species, double t) {
@@ -132,8 +141,9 @@ public final class PalmBuilder {
 
     /** Hangs bunches on the free sides of the top trunk block. */
     public static void addFruit(LevelAccessor level, BlockPos top, Species species, RandomSource random, int age) {
-        // The Bismarck, spindle and petticoat palms bear nothing worth picking.
-        if (species == Species.BISMARCK || species == Species.SPINDLE || species == Species.COPERNICIA) {
+        // The Bismarck, spindle, petticoat and giant palms bear nothing worth picking.
+        if (species == Species.BISMARCK || species == Species.SPINDLE || species == Species.COPERNICIA
+                || species == Species.FALLAENSIS || species == Species.TAHINA) {
             return;
         }
         FruitBlock fruit = switch (species) {

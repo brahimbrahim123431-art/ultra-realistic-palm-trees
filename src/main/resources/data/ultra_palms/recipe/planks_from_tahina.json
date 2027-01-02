@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "ultra_palms:tahina_palm_trunk"
+  }
+ ],
+ "result": {
+  "id": "ultra_palms:palm_planks",
+  "count": 4
+ }
+}
