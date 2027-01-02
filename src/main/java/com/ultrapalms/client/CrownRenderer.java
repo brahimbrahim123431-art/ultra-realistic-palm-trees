@@ -129,8 +129,8 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
         Mesh leaves = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(COCONUT)), pose.last(), light, overlay);
         // Three tiers: young upright fronds, spreading fronds, old drooping fronds.
         int[] counts = {4, 8, 8};
-        double[] elevation = {1.15, 0.65, 0.2};
-        double[] droop = {1.2, 1.75, 1.45};
+        double[] elevation = {1.15, 0.55, -0.05};
+        double[] droop = {1.2, 1.8, 1.9};
         double length = 4.8 * scale;
         double width = 0.95 * scale;
         for (int tier = 0; tier < 3; tier++) {

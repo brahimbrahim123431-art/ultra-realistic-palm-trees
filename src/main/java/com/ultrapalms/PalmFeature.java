@@ -11,9 +11,16 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 public class PalmFeature extends Feature<NoneFeatureConfiguration> {
     private final Species species;
 
+    private final boolean alwaysSpiral;
+
     public PalmFeature(Species species) {
+        this(species, false);
+    }
+
+    public PalmFeature(Species species, boolean alwaysSpiral) {
         super(NoneFeatureConfiguration.CODEC);
         this.species = species;
+        this.alwaysSpiral = alwaysSpiral;
     }
 
     @Override
@@ -28,7 +35,8 @@ public class PalmFeature extends Feature<NoneFeatureConfiguration> {
         if (!level.getFluidState(base).isEmpty() || !level.getBlockState(base).canBeReplaced() || !PalmBuilder.hasRoom(level, base, height + 1)) {
             return false;
         }
-        PalmBuilder.build(level, base, species, height, 3, random);
+        PalmBuilder.build(level, base, species, height, 3, random,
+                alwaysSpiral || PalmBuilder.isSpiral(species, random));
         PalmBuilder.clump(level, base, species, true, random);
         return true;
     }

@@ -140,6 +140,8 @@ public class CrownBlock extends BaseEntityBlock implements BonemealableBlock {
     }
 
     private boolean isGrownTrunk(BlockState state) {
-        return state.is(PalmBuilder.trunk(species).getBlock()) && state.getValue(TrunkBlock.NATURAL);
+        boolean own = state.is(PalmBuilder.trunk(species).getBlock())
+                || species == Species.COCONUT && state.getBlock() instanceof SpiralTrunkBlock;
+        return own && state.getValue(TrunkBlock.NATURAL);
     }
 }

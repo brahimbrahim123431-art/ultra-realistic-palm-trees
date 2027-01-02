@@ -99,6 +99,10 @@ public class UltraPalms {
     public static final DeferredBlock<PalmSaplingBlock> PAUROTIS_SAPLING = BLOCKS.register("paurotis_palm_sapling",
             () -> new PalmSaplingBlock(plant().noCollission().instabreak().randomTicks(), Species.PAUROTIS));
 
+    /** No item of its own: when cut it gives ordinary coconut palm trunks. */
+    public static final DeferredBlock<SpiralTrunkBlock> SPIRAL_TRUNK = BLOCKS.register("spiral_coconut_trunk",
+            () -> new SpiralTrunkBlock(wood().noOcclusion()));
+
     static {
         ITEMS.registerSimpleBlockItem(LICUALA_TRUNK);
         ITEMS.registerSimpleBlockItem(LICUALA_SAPLING);
@@ -140,6 +144,10 @@ public class UltraPalms {
 
     public static final DeferredHolder<Feature<?>, PalmFeature> LICUALA_FEATURE = FEATURES.register("licuala_palm", () -> new PalmFeature(Species.LICUALA));
     public static final DeferredHolder<Feature<?>, PalmFeature> PAUROTIS_FEATURE = FEATURES.register("paurotis_palm", () -> new PalmFeature(Species.PAUROTIS));
+
+    /** Always a spiral one, for {@code /place feature}; it does not appear in new worlds by itself. */
+    public static final DeferredHolder<Feature<?>, PalmFeature> SPIRAL_COCONUT_FEATURE =
+            FEATURES.register("spiral_coconut_palm", () -> new PalmFeature(Species.COCONUT, true));
 
     static {
         TABS.register("palms", () -> CreativeModeTab.builder()

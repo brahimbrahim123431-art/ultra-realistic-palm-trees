@@ -1,0 +1,109 @@
+{
+ "variants": {
+  "facing=north,step=0": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_0"
+  },
+  "facing=north,step=1": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_1"
+  },
+  "facing=north,step=2": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_2"
+  },
+  "facing=north,step=3": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_3"
+  },
+  "facing=north,step=4": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_4"
+  },
+  "facing=north,step=5": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_5"
+  },
+  "facing=north,step=6": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_6"
+  },
+  "facing=east,step=0": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_0",
+   "y": 90
+  },
+  "facing=east,step=1": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_1",
+   "y": 90
+  },
+  "facing=east,step=2": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_2",
+   "y": 90
+  },
+  "facing=east,step=3": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_3",
+   "y": 90
+  },
+  "facing=east,step=4": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_4",
+   "y": 90
+  },
+  "facing=east,step=5": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_5",
+   "y": 90
+  },
+  "facing=east,step=6": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_6",
+   "y": 90
+  },
+  "facing=south,step=0": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_0",
+   "y": 180
+  },
+  "facing=south,step=1": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_1",
+   "y": 180
+  },
+  "facing=south,step=2": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_2",
+   "y": 180
+  },
+  "facing=south,step=3": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_3",
+   "y": 180
+  },
+  "facing=south,step=4": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_4",
+   "y": 180
+  },
+  "facing=south,step=5": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_5",
+   "y": 180
+  },
+  "facing=south,step=6": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_6",
+   "y": 180
+  },
+  "facing=west,step=0": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_0",
+   "y": 270
+  },
+  "facing=west,step=1": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_1",
+   "y": 270
+  },
+  "facing=west,step=2": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_2",
+   "y": 270
+  },
+  "facing=west,step=3": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_3",
+   "y": 270
+  },
+  "facing=west,step=4": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_4",
+   "y": 270
+  },
+  "facing=west,step=5": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_5",
+   "y": 270
+  },
+  "facing=west,step=6": {
+   "model": "ultra_palms:block/spiral_coconut_trunk_6",
+   "y": 270
+  }
+ }
+}

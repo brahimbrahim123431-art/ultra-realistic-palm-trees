@@ -61,10 +61,16 @@ public class TrunkBlock extends Block implements BonemealableBlock {
 
     /** Where the top of this block ends up; the crown sits there. */
     public static Vec3 topOffset(BlockState state) {
+        if (state.getBlock() instanceof SpiralTrunkBlock) {
+            return SpiralTrunkBlock.offset(state, 1);
+        }
         return state.getBlock() instanceof TrunkBlock ? along(state, END[state.getValue(BEND)]) : Vec3.ZERO;
     }
 
     public static Vec3 middleOffset(BlockState state) {
+        if (state.getBlock() instanceof SpiralTrunkBlock) {
+            return SpiralTrunkBlock.offset(state, 0.5);
+        }
         if (!(state.getBlock() instanceof TrunkBlock)) {
             return Vec3.ZERO;
         }

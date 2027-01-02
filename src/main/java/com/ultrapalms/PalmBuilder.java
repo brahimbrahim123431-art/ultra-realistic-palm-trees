@@ -51,7 +51,17 @@ public final class PalmBuilder {
     }
 
     public static void build(LevelAccessor level, BlockPos base, Species species, int height, int size, RandomSource random) {
-        column(level, base, species, height);
+        build(level, base, species, height, size, random, isSpiral(species, random));
+    }
+
+    /** Three coconut palms in a hundred grow a corkscrew trunk. */
+    public static boolean isSpiral(Species species, RandomSource random) {
+        return species == Species.COCONUT && random.nextInt(100) < 3;
+    }
+
+    public static void build(LevelAccessor level, BlockPos base, Species species, int height, int size, RandomSource random,
+                             boolean spiral) {
+        column(level, base, species, height, spiral);
         CrownBlock crown = crown(species);
         level.setBlock(base.above(height), crown.defaultBlockState().setValue(CrownBlock.SIZE, size), 3);
         if (size == 3) {
@@ -86,12 +96,20 @@ public final class PalmBuilder {
 
     /** Places the trunk; the top four blocks of a tall palm curve to one side. */
     public static void column(LevelAccessor level, BlockPos base, Species species, int height) {
+        // A growing palm keeps the kind of trunk it started with.
+        column(level, base, species, height, level.getBlockState(base).getBlock() instanceof SpiralTrunkBlock);
+    }
+
+    private static void column(LevelAccessor level, BlockPos base, Species species, int height, boolean spiral) {
         // Derived from the position, so a palm keeps leaning the same way as it grows.
         Direction lean = Direction.from2DDataValue(Math.floorMod(base.getX() * 31 + base.getZ() * 17, 4));
         for (int y = 0; y < height; y++) {
             int bend = height >= 6 ? Math.max(0, y - (height - 5)) : 0;
             BlockState state = trunk(species).setValue(TrunkBlock.FACING, lean);
-            if (state.getBlock() instanceof ShapedTrunkBlock) {
+            if (spiral) {
+                state = UltraPalms.SPIRAL_TRUNK.get().defaultBlockState().setValue(TrunkBlock.NATURAL, true)
+                        .setValue(TrunkBlock.FACING, lean).setValue(SpiralTrunkBlock.STEP, SpiralTrunkBlock.step(y));
+            } else if (state.getBlock() instanceof ShapedTrunkBlock) {
                 // straight trunk; thickness follows the height within the whole tree
                 state = state.setValue(ShapedTrunkBlock.BOTTOM, thickness(species, y / (double) height))
                         .setValue(ShapedTrunkBlock.TOP, thickness(species, (y + 1) / (double) height));
@@ -127,8 +145,7 @@ public final class PalmBuilder {
         };
         for (Direction side : Direction.Plane.HORIZONTAL) {
             BlockPos pos = top.relative(side);
-            // the coconut spiral needs all four sides
-            if (level.getBlockState(pos).isAir() && (species == Species.COCONUT || random.nextInt(4) != 0)) {
+            if (level.getBlockState(pos).isAir() && random.nextInt(4) != 0) {
                 level.setBlock(pos, fruit.defaultBlockState().setValue(FruitBlock.FACING, side).setValue(FruitBlock.AGE, age), 3);
             }
         }

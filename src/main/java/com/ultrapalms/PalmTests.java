@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -183,15 +184,49 @@ public class PalmTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
-    public static void coconutPalmFruitsOnAllFourSides(GameTestHelper helper) {
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void spiralCoconutPalmStaysSpiralAndFalls(GameTestHelper helper) {
         helper.setBlock(BASE.below(), Blocks.DIRT);
         ServerLevel level = helper.getLevel();
-        PalmBuilder.build(level, helper.absolutePos(BASE), Species.COCONUT, 12, 3, level.random);
-        for (Direction side : Direction.Plane.HORIZONTAL) {
-            if (!helper.getBlockState(BASE.above(11).relative(side)).is(UltraPalms.COCONUT_CLUSTER.get())) {
-                helper.fail("no coconuts on the " + side + " side");
+        BlockPos base = helper.absolutePos(BASE);
+        PalmBuilder.build(level, base, Species.COCONUT, 3, 0, level.random, true);
+        int height = 3;
+        for (int size = 0; size < 3; size++) {
+            BlockPos top = base.above(height);
+            UltraPalms.COCONUT_CROWN.get().grow(level.getBlockState(top), level, top, level.random);
+            height += Species.COCONUT.step;
+        }
+        for (int y = 0; y < height; y++) {
+            if (!level.getBlockState(base.above(y)).is(UltraPalms.SPIRAL_TRUNK.get())) {
+                helper.fail("trunk is not spiral at height " + y);
             }
+        }
+        if (!level.getBlockState(base.above(height)).is(UltraPalms.COCONUT_CROWN.get())) {
+            helper.fail("no crown on the spiral palm");
+        }
+        level.destroyBlock(base, true);
+        int finalHeight = height;
+        helper.succeedWhen(() -> {
+            if (!level.getBlockState(base.above(finalHeight)).isAir()) {
+                helper.fail("crown still standing");
+            }
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void threeInAHundredCoconutPalmsAreSpiral(GameTestHelper helper) {
+        RandomSource random = RandomSource.create(1L);
+        int spiral = 0;
+        for (int i = 0; i < 100000; i++) {
+            if (PalmBuilder.isSpiral(Species.COCONUT, random)) {
+                spiral++;
+            }
+            if (PalmBuilder.isSpiral(Species.DATE, random)) {
+                helper.fail("a date palm came out spiral");
+            }
+        }
+        if (spiral < 2700 || spiral > 3300) {
+            helper.fail("expected about 3000 spiral palms, got " + spiral);
         }
         helper.succeed();
     }
