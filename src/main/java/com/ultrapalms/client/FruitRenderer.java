@@ -74,7 +74,9 @@ public class FruitRenderer implements BlockEntityRenderer<FruitBlockEntity> {
             return;
         }
         if (block.species == Species.COCONUT) {
-            spiral(mesh, out, swing, age);
+            // how far a curved trunk moves sideways per block of height
+            var state0 = level.getBlockState(fruit.getBlockPos().relative(facing.getOpposite()));
+            spiral(mesh, out, TrunkBlock.topOffset(state0).subtract(TrunkBlock.middleOffset(state0)).scale(2), swing, age);
             return;
         }
         boolean doum = block.species == Species.DOUM;
@@ -99,35 +101,40 @@ public class FruitRenderer implements BlockEntityRenderer<FruitBlockEntity> {
      * Coconuts winding twice down around the trunk. Each of the four fruit blocks draws the quarter
      * of the spiral on its own side, so together they make one unbroken line.
      */
-    private static void spiral(Mesh mesh, Vec3 out, double swing, int age) {
+    private static void spiral(Mesh mesh, Vec3 out, Vec3 slope, double swing, int age) {
         // Middle of the trunk, seen from this fruit block.
         Vec3 trunk = new Vec3(0.5, 0, 0.5).subtract(out);
         int quarter = Math.floorMod((int) Math.round(Math.atan2(out.z, out.x) / (Math.PI / 2)), 4);
-        double size = 0.1 + 0.03 * age;
+        double size = 0.085 + 0.028 * age;
         for (int turn = 0; turn < 2; turn++) {
             for (int j = 0; j < 2; j++) {
                 int n = turn * 8 + quarter * 2 + j;
-                Vec3 nut = coil(trunk, n, 0.5).add(swing, 0, swing);
+                Vec3 nut = coil(trunk, slope, n, 0.55).add(swing, 0, swing);
                 mesh.ellipsoid(nut, size, size * 1.25, COCONUT_COLOURS[age], 6, 9);
                 // its short stalk, and the winding stem that joins it to the next one
-                ribbon(mesh, coil(trunk, n, 0.27).add(0, size * 1.2, 0), nut.add(0, size, 0), 0.022);
+                Vec3 joint = coil(trunk, slope, n, 0.37).add(0, size * 1.3, 0);
+                ribbon(mesh, joint, nut.add(0, size, 0), 0.022);
                 if (n < 15) {
-                    ribbon(mesh, coil(trunk, n, 0.27).add(0, size * 1.2, 0), coil(trunk, n + 0.5, 0.27).add(0, size * 1.2, 0), 0.035);
-                    ribbon(mesh, coil(trunk, n + 0.5, 0.27).add(0, size * 1.2, 0), coil(trunk, n + 1, 0.27).add(0, size * 1.2, 0), 0.035);
+                    for (int k = 1; k <= 3; k++) {
+                        Vec3 next = coil(trunk, slope, n + k / 3.0, 0.37).add(0, size * 1.3, 0);
+                        ribbon(mesh, joint, next, 0.045);
+                        joint = next;
+                    }
                 }
             }
         }
     }
 
     /** Point number {@code n} of the spiral: an eighth of a turn apart, each a little lower. */
-    private static Vec3 coil(Vec3 trunk, double n, double radius) {
+    private static Vec3 coil(Vec3 trunk, Vec3 slope, double n, double radius) {
         double angle = n * Math.PI / 4;
-        return trunk.add(Math.cos(angle) * radius, 0.9 - n * 0.085, Math.sin(angle) * radius);
+        double y = 0.95 - n * 0.12;
+        return trunk.add(slope.scale(y - 0.5)).add(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
     }
 
     private static void ribbon(Mesh mesh, Vec3 a, Vec3 b, double half) {
         Vec3 w = new Vec3(0, half, 0);
-        mesh.quad(a.add(w), b.add(w), b.subtract(w), a.subtract(w), 0.0F, 0.0F, 1.0F, 1.0F, 0xB89A3A);
+        mesh.quad(a.add(w), b.add(w), b.subtract(w), a.subtract(w), 0.0F, 0.0F, 1.0F, 1.0F, 0xC7B03E);
     }
 
     private static final int[][] DATE_COLOURS = {
