@@ -73,6 +73,10 @@ public class FruitRenderer implements BlockEntityRenderer<FruitBlockEntity> {
             date(mesh, out, side.scale(swing), PAUROTIS_COLOURS[age], 0.032 + 0.005 * age, 1.0, Mesh.detail(fruit.getBlockPos()), -0.9, -0.15);
             return;
         }
+        if (block.species == Species.PSEUDOPHOENIX) {
+            date(mesh, out, side.scale(swing), CACHO_COLOURS[age], 0.045 + 0.008 * age, 1.0, Mesh.detail(fruit.getBlockPos()), -0.9, -0.1);
+            return;
+        }
         boolean doum = block.species == Species.DOUM;
         boolean foxtail = block.species == Species.FOXTAIL;
         for (int i = 0; i <= 8; i++) {
@@ -88,6 +92,11 @@ public class FruitRenderer implements BlockEntityRenderer<FruitBlockEntity> {
             }
         }
     }
+
+    private static final int[][] CACHO_COLOURS = {
+            {0x7A9A3A, 0x88AA42, 0x6C8A32, 0x94B44A, 0x769436},
+            {0xE89028, 0xD97C1C, 0xF2A235, 0xCC7016, 0xE28824},
+            {0xE2461C, 0xF25A22, 0xC43414, 0xF8702C, 0xD43C18}};
 
     private static final int[][] DATE_COLOURS = {
             {0x6E9433, 0x80A53C, 0x5F842C, 0x8CAE45, 0x769A38},

@@ -260,6 +260,54 @@ final class FanCrown {
         return hub.add(along.scale(distance)).add(normal.scale(distance * (fold + 0.12 * Math.abs(Math.sin(angle / 2)))));
     }
 
+    /**
+     * Traveller's palm: long paddle leaves on long stalks, all in one upright plane, so the crown is
+     * a single flat fan. The plane runs east to west, or north to south when {@code alongX} is false.
+     */
+    static void travellerFan(Mesh mesh, Vec3 centre, int count, double scale, float time, float wind, int skip, boolean alongX) {
+        Vec3 across = alongX ? new Vec3(1, 0, 0) : new Vec3(0, 0, 1);
+        Vec3 face = alongX ? new Vec3(0, 0, 1) : new Vec3(1, 0, 0);
+        for (int i = 0; i < count; i++) {
+            int seed = 900 + i;
+            double angle = -1.5 + 3.0 * i / (count - 1) + DateCrownModel.jitter(seed) * 0.03;
+            double sway = Math.sin(time * 0.05 + i * 0.9) * 0.035 * (0.5 + 0.5 * wind);
+            Vec3 dir = across.scale(Math.sin(angle + sway)).add(0, Math.cos(angle + sway), 0);
+            Vec3 wide = across.scale(Math.cos(angle + sway)).add(0, -Math.sin(angle + sway), 0);
+            // the stalks clasp each other, left and right in turn, one above the other
+            Vec3 layer = face.scale(i % 2 == 0 ? 0.04 : -0.04);
+            Vec3 root = centre.add(across.scale(angle * 0.08 * scale))
+                    .add(0, -0.75 * scale * Math.abs(angle) / 1.5 + 0.1 * scale, 0).add(layer);
+            Vec3 start = root.add(dir.scale(1.9 * scale));
+            tube(mesh, root, start, 0.11 * scale, 0.045 * scale, 5, 0xA9C06A);
+
+            double length = (2.3 + 0.25 * DateCrownModel.jitter(seed + 7)) * scale;
+            double half = 0.45 * scale;
+            int pieces = 14 / skip;
+            Vec3 mid = start;
+            Vec3 left = start;
+            Vec3 right = start;
+            for (int k = 1; k <= pieces; k++) {
+                double t = k / (double) pieces;
+                double width = half * Math.sqrt(Math.max(0, Math.sin(Math.PI * (0.06 + 0.9 * t))));
+                // the tip bends under its own weight, and the wind ripples the blade
+                Vec3 next = start.add(dir.scale(length * t)).add(0, -0.35 * scale * t * t, 0)
+                        .add(face.scale(Math.sin(time * 0.17 + seed + t * 5) * 0.07 * wind * t));
+                Vec3 sweep = dir.scale(length * 0.04);
+                Vec3 nextLeft = next.subtract(wide.scale(width)).add(sweep);
+                Vec3 nextRight = next.add(wide.scale(width)).add(sweep);
+                // the wind splits the blade into ragged strips
+                double torn = Math.floorMod(seed * 7 + k, 3) == 0 ? 0.82 : 1;
+                int shade = mix(k % 2 == 0 ? 0x8CC04A : 0x6EA63A, 0x2E5A22, i % 3 == 0 ? 0.25 : 0);
+                mesh.quad(mid, left, mid.add(nextLeft.subtract(mid).scale(torn)), next, 0.2F, 0.2F, 0.8F, 0.8F, shade);
+                mesh.quad(mid, right, mid.add(nextRight.subtract(mid).scale(torn)), next, 0.2F, 0.2F, 0.8F, 0.8F, shade);
+                tube(mesh, mid, next, 0.035 * scale * (1.1 - t), 0.035 * scale * (1.1 - t - 1.0 / pieces), 3, 0xC8D888);
+                mid = next;
+                left = nextLeft;
+                right = nextRight;
+            }
+        }
+    }
+
     private static void fan(Mesh mesh, Vec3 root, double yaw, double lift, double stalk, double blade, int colour,
                             int seed, float time, float wind, int skip) {
         Vec3 flat = new Vec3(Math.cos(yaw), 0, Math.sin(yaw));

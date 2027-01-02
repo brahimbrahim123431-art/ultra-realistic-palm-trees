@@ -11,11 +11,15 @@ final class ShaftCrown {
     }
 
     static void shaft(Mesh mesh, double scale) {
+        shaft(mesh, scale, 0xFFFFFF);
+    }
+
+    static void shaft(Mesh mesh, double scale, int colour) {
         double[] radius = {0.25, 0.30, 0.29, 0.24, 0.19, 0.14};
         for (int i = 0; i + 1 < radius.length; i++) {
             double y0 = HEIGHT * scale * i / (radius.length - 1);
             double y1 = HEIGHT * scale * (i + 1) / (radius.length - 1);
-            tube(mesh, new Vec3(0.5, y0, 0.5), new Vec3(0.5, y1, 0.5), radius[i], radius[i + 1], 12, 0xFFFFFF);
+            tube(mesh, new Vec3(0.5, y0, 0.5), new Vec3(0.5, y1, 0.5), radius[i], radius[i + 1], 12, colour);
         }
     }
 
@@ -68,6 +72,32 @@ final class ShaftCrown {
                     Vec3 dir = side.scale(sign).add(forward.scale(0.75)).add(up.scale(0.65 + flutter)).normalize();
                     int colour = n % 2 == 0 ? 0x5C8840 : 0x6E9A48;
                     leaflet(mesh, at[0], dir, dir.cross(up).normalize(), length, 0.04 * scale * skip, 0.05, colour);
+                }
+            }
+        }
+    }
+
+    /** Cacho palm: arching blue-green feathers with the leaflets held in a shallow V. */
+    static void cacho(Mesh mesh, double scale, float time, float wind, int skip) {
+        Vec3 top = new Vec3(0.5, HEIGHT * scale - 0.1, 0.5);
+        for (int i = 0; i < 13; i++) {
+            double age = i / 12.0;
+            Vec3[] spine = spine(top, i * 2.39996, 1.3 - 1.05 * age, 1.0 + 0.9 * age,
+                    3.1 * scale * (1 + DateCrownModel.jitter(i) * 0.08), time, wind, i);
+            midrib(mesh, spine, scale);
+            for (int n = 0; n < 32; n += skip) {
+                double t = 0.12 + 0.88 * n / 32.0;
+                Vec3[] at = point(spine, t);
+                Vec3 forward = at[1];
+                Vec3 side = forward.cross(new Vec3(0, 1, 0)).normalize();
+                Vec3 up = side.cross(forward).normalize();
+                double length = 0.8 * (0.45 + 0.55 * Math.sin(Math.PI * Math.min(1.0, t * 0.8 + 0.15))) * scale;
+                for (int sign = -1; sign <= 1; sign += 2) {
+                    int h = i * 131 + n * 5 + sign + 1;
+                    double flutter = Math.sin(time * 0.31 + h) * 0.04 * wind;
+                    Vec3 dir = side.scale(sign).add(forward.scale(0.7)).add(up.scale(0.3 + flutter)).normalize();
+                    int colour = n % 2 == 0 ? 0x5E9470 : 0x76AA80;
+                    leaflet(mesh, at[0], dir, dir.cross(up).normalize(), length, 0.042 * scale * skip, 0.18, colour);
                 }
             }
         }

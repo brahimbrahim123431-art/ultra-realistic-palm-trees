@@ -245,4 +245,14 @@ public class PalmTests {
     public static void tahinaPalmGrowsAndFalls(GameTestHelper helper) {
         plantAndGrow(helper, UltraPalms.TAHINA_SAPLING.get(), Species.TAHINA, UltraPalms.TAHINA_CROWN.get());
     }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void ravenalaPalmGrowsAndFalls(GameTestHelper helper) {
+        plantAndGrow(helper, UltraPalms.RAVENALA_SAPLING.get(), Species.RAVENALA, UltraPalms.RAVENALA_CROWN.get());
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void pseudophoenixPalmGrowsAndFalls(GameTestHelper helper) {
+        plantAndGrow(helper, UltraPalms.PSEUDOPHOENIX_SAPLING.get(), Species.PSEUDOPHOENIX, UltraPalms.PSEUDOPHOENIX_CROWN.get());
+    }
 }

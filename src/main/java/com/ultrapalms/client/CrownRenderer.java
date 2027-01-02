@@ -132,6 +132,19 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
                     scale, time, wind, skip);
             return;
         }
+        if (block.species == Species.RAVENALA) {
+            Mesh leaves = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(LEAFLET)), pose.last(), light, overlay);
+            boolean alongX = Math.floorMod(crown.getBlockPos().getX() + crown.getBlockPos().getZ(), 2) == 0;
+            FanCrown.travellerFan(leaves, centre, 21, scale, time, wind, skip, alongX);
+            return;
+        }
+        if (block.species == Species.PSEUDOPHOENIX) {
+            Mesh shaft = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(SHAFT)), pose.last(), light, overlay);
+            ShaftCrown.shaft(shaft, scale * 0.85, 0xC4E4EE);
+            Mesh leaves = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(LEAFLET)), pose.last(), light, overlay);
+            ShaftCrown.cacho(leaves, scale, time, wind, skip);
+            return;
+        }
         if (block.species == Species.DOUM) {
             BlockPos at = crown.getBlockPos();
             Vec3[][] branches = FanCrown.doumBranches(Math.floorMod(at.getX() * 31 + at.getZ() * 17, 628) / 100.0, scale);

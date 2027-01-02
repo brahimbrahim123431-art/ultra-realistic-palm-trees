@@ -118,7 +118,23 @@ public class UltraPalms {
     public static final DeferredBlock<PalmSaplingBlock> TAHINA_SAPLING = BLOCKS.register("tahina_palm_sapling",
             () -> new PalmSaplingBlock(plant().noCollission().instabreak().randomTicks(), Species.TAHINA));
 
+    public static final DeferredBlock<TrunkBlock> RAVENALA_TRUNK = BLOCKS.register("ravenala_palm_trunk", () -> new TrunkBlock(wood().noOcclusion(), 8));
+    public static final DeferredBlock<CrownBlock> RAVENALA_CROWN = BLOCKS.register("ravenala_palm_crown", () -> new CrownBlock(plant(), Species.RAVENALA));
+    public static final DeferredBlock<PalmSaplingBlock> RAVENALA_SAPLING = BLOCKS.register("ravenala_palm_sapling",
+            () -> new PalmSaplingBlock(plant().noCollission().instabreak().randomTicks(), Species.RAVENALA));
+
+    public static final DeferredItem<Item> PSEUDOPHOENIX_FRUIT = ITEMS.registerSimpleItem("pseudophoenix_fruit", new Item.Properties());
+    public static final DeferredBlock<TrunkBlock> PSEUDOPHOENIX_TRUNK = BLOCKS.register("pseudophoenix_palm_trunk", () -> new ShapedTrunkBlock(wood().noOcclusion()));
+    public static final DeferredBlock<CrownBlock> PSEUDOPHOENIX_CROWN = BLOCKS.register("pseudophoenix_palm_crown", () -> new CrownBlock(plant(), Species.PSEUDOPHOENIX));
+    public static final DeferredBlock<FruitBlock> PSEUDOPHOENIX_CLUSTER = BLOCKS.register("pseudophoenix_cluster", () -> new FruitBlock(plant().randomTicks(), Species.PSEUDOPHOENIX));
+    public static final DeferredBlock<PalmSaplingBlock> PSEUDOPHOENIX_SAPLING = BLOCKS.register("pseudophoenix_palm_sapling",
+            () -> new PalmSaplingBlock(plant().noCollission().instabreak().randomTicks(), Species.PSEUDOPHOENIX));
+
     static {
+        ITEMS.registerSimpleBlockItem(RAVENALA_TRUNK);
+        ITEMS.registerSimpleBlockItem(RAVENALA_SAPLING);
+        ITEMS.registerSimpleBlockItem(PSEUDOPHOENIX_TRUNK);
+        ITEMS.registerSimpleBlockItem(PSEUDOPHOENIX_SAPLING);
         ITEMS.registerSimpleBlockItem(FALLAENSIS_TRUNK);
         ITEMS.registerSimpleBlockItem(FALLAENSIS_SAPLING);
         ITEMS.registerSimpleBlockItem(TAHINA_TRUNK);
@@ -148,9 +164,9 @@ public class UltraPalms {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrownBlockEntity>> CROWN_ENTITY = BLOCK_ENTITIES.register("crown",
             () -> BlockEntityType.Builder.of(CrownBlockEntity::new, DATE_CROWN.get(), COCONUT_CROWN.get(), DOUM_CROWN.get(), BISMARCK_CROWN.get(),
-                    FOXTAIL_CROWN.get(), SPINDLE_CROWN.get(), WINDMILL_CROWN.get(), LICUALA_CROWN.get(), PAUROTIS_CROWN.get(), COPERNICIA_CROWN.get(), FALLAENSIS_CROWN.get(), TAHINA_CROWN.get()).build(null));
+                    FOXTAIL_CROWN.get(), SPINDLE_CROWN.get(), WINDMILL_CROWN.get(), LICUALA_CROWN.get(), PAUROTIS_CROWN.get(), COPERNICIA_CROWN.get(), FALLAENSIS_CROWN.get(), TAHINA_CROWN.get(), RAVENALA_CROWN.get(), PSEUDOPHOENIX_CROWN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FruitBlockEntity>> FRUIT_ENTITY = BLOCK_ENTITIES.register("fruit",
-            () -> BlockEntityType.Builder.of(FruitBlockEntity::new, DATE_CLUSTER.get(), COCONUT_CLUSTER.get(), DOUM_CLUSTER.get(), FOXTAIL_CLUSTER.get(), WINDMILL_CLUSTER.get(), LICUALA_CLUSTER.get(), PAUROTIS_CLUSTER.get()).build(null));
+            () -> BlockEntityType.Builder.of(FruitBlockEntity::new, DATE_CLUSTER.get(), COCONUT_CLUSTER.get(), DOUM_CLUSTER.get(), FOXTAIL_CLUSTER.get(), WINDMILL_CLUSTER.get(), LICUALA_CLUSTER.get(), PAUROTIS_CLUSTER.get(), PSEUDOPHOENIX_CLUSTER.get()).build(null));
 
     public static final DeferredHolder<Feature<?>, PalmFeature> DATE_FEATURE = FEATURES.register("date_palm", () -> new PalmFeature(Species.DATE));
     public static final DeferredHolder<Feature<?>, PalmFeature> COCONUT_FEATURE = FEATURES.register("coconut_palm", () -> new PalmFeature(Species.COCONUT));
@@ -174,6 +190,9 @@ public class UltraPalms {
 
     public static final DeferredHolder<Feature<?>, PalmFeature> FALLAENSIS_FEATURE = FEATURES.register("fallaensis_palm", () -> new PalmFeature(Species.FALLAENSIS));
     public static final DeferredHolder<Feature<?>, PalmFeature> TAHINA_FEATURE = FEATURES.register("tahina_palm", () -> new PalmFeature(Species.TAHINA));
+
+    public static final DeferredHolder<Feature<?>, PalmFeature> RAVENALA_FEATURE = FEATURES.register("ravenala_palm", () -> new PalmFeature(Species.RAVENALA));
+    public static final DeferredHolder<Feature<?>, PalmFeature> PSEUDOPHOENIX_FEATURE = FEATURES.register("pseudophoenix_palm", () -> new PalmFeature(Species.PSEUDOPHOENIX));
 
     static {
         TABS.register("palms", () -> CreativeModeTab.builder()

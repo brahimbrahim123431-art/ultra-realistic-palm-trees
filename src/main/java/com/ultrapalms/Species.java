@@ -12,7 +12,9 @@ public enum Species {
     PAUROTIS("paurotis", 2, 2),
     COPERNICIA("copernicia", 1, 1),
     FALLAENSIS("fallaensis", 2, 2),
-    TAHINA("tahina", 3, 3);
+    TAHINA("tahina", 3, 3),
+    RAVENALA("ravenala", 2, 1),
+    PSEUDOPHOENIX("pseudophoenix", 2, 2);
 
     public final String id;
     public final int youngHeight;

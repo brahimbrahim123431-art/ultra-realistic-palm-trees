@@ -51,5 +51,13 @@
  "block.ultra_palms.fallaensis_palm_sapling": "شتلة كوبرنيسيا فالا",
  "block.ultra_palms.tahina_palm_trunk": "جذع نخلة تاهينا",
  "block.ultra_palms.tahina_palm_crown": "رأس نخلة تاهينا",
- "block.ultra_palms.tahina_palm_sapling": "شتلة نخلة تاهينا"
+ "block.ultra_palms.tahina_palm_sapling": "شتلة نخلة تاهينا",
+ "block.ultra_palms.ravenala_palm_trunk": "جذع نخلة المسافر",
+ "block.ultra_palms.ravenala_palm_crown": "رأس نخلة المسافر",
+ "block.ultra_palms.ravenala_palm_sapling": "شتلة نخلة المسافر",
+ "block.ultra_palms.pseudophoenix_palm_trunk": "جذع نخلة الكاشيو الدومينيكية",
+ "block.ultra_palms.pseudophoenix_palm_crown": "رأس نخلة الكاشيو الدومينيكية",
+ "block.ultra_palms.pseudophoenix_palm_sapling": "شتلة نخلة الكاشيو الدومينيكية",
+ "item.ultra_palms.pseudophoenix_fruit": "ثمار الكاشيو الدومينيكي",
+ "block.ultra_palms.pseudophoenix_cluster": "عنقود الكاشيو الدومينيكي"
 }

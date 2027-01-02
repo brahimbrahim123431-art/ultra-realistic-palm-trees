@@ -51,5 +51,13 @@
  "block.ultra_palms.fallaensis_palm_sapling": "Falla Palm Sapling",
  "block.ultra_palms.tahina_palm_trunk": "Tahina Palm Trunk",
  "block.ultra_palms.tahina_palm_crown": "Tahina Palm Crown",
- "block.ultra_palms.tahina_palm_sapling": "Tahina Palm Sapling"
+ "block.ultra_palms.tahina_palm_sapling": "Tahina Palm Sapling",
+ "block.ultra_palms.ravenala_palm_trunk": "Traveller Palm Trunk",
+ "block.ultra_palms.ravenala_palm_crown": "Traveller Palm Crown",
+ "block.ultra_palms.ravenala_palm_sapling": "Traveller Palm Sapling",
+ "block.ultra_palms.pseudophoenix_palm_trunk": "Cacho Palm Trunk",
+ "block.ultra_palms.pseudophoenix_palm_crown": "Cacho Palm Crown",
+ "block.ultra_palms.pseudophoenix_palm_sapling": "Cacho Palm Sapling",
+ "item.ultra_palms.pseudophoenix_fruit": "Cacho Palm Fruit",
+ "block.ultra_palms.pseudophoenix_cluster": "Cacho Palm Cluster"
 }

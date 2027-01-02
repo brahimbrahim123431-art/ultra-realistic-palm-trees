@@ -25,6 +25,8 @@ public final class PalmBuilder {
             case COPERNICIA -> UltraPalms.COPERNICIA_TRUNK.get();
             case FALLAENSIS -> UltraPalms.FALLAENSIS_TRUNK.get();
             case TAHINA -> UltraPalms.TAHINA_TRUNK.get();
+            case RAVENALA -> UltraPalms.RAVENALA_TRUNK.get();
+            case PSEUDOPHOENIX -> UltraPalms.PSEUDOPHOENIX_TRUNK.get();
         };
         return block.defaultBlockState().setValue(TrunkBlock.NATURAL, true);
     }
@@ -43,6 +45,8 @@ public final class PalmBuilder {
             case COPERNICIA -> UltraPalms.COPERNICIA_CROWN.get();
             case FALLAENSIS -> UltraPalms.FALLAENSIS_CROWN.get();
             case TAHINA -> UltraPalms.TAHINA_CROWN.get();
+            case RAVENALA -> UltraPalms.RAVENALA_CROWN.get();
+            case PSEUDOPHOENIX -> UltraPalms.PSEUDOPHOENIX_CROWN.get();
         };
     }
 
@@ -129,10 +133,15 @@ public final class PalmBuilder {
 
     private static boolean straight(Species species) {
         return species == Species.WINDMILL || species == Species.PAUROTIS
-                || species == Species.FALLAENSIS || species == Species.TAHINA;
+                || species == Species.FALLAENSIS || species == Species.TAHINA || species == Species.RAVENALA;
     }
 
     private static int thickness(Species species, double t) {
+        if (species == Species.PSEUDOPHOENIX) {
+            // slim at the root, swelling to a belly high up, then pinched under the crown
+            double belly = t < 0.72 ? Math.pow(t / 0.72, 1.6) : Math.max(0, 1 - (t - 0.72) / 0.28);
+            return (int) Math.round(1 + 4 * belly);
+        }
         double level = species == Species.SPINDLE
                 ? 1 + 4 * Math.pow(Math.max(0, Math.sin(Math.PI * t)), 1.3)
                 : 1 + 2.4 * Math.max(0, Math.sin(Math.PI * (0.15 + 0.85 * t)));
@@ -143,7 +152,7 @@ public final class PalmBuilder {
     public static void addFruit(LevelAccessor level, BlockPos top, Species species, RandomSource random, int age) {
         // The Bismarck, spindle, petticoat and giant palms bear nothing worth picking.
         if (species == Species.BISMARCK || species == Species.SPINDLE || species == Species.COPERNICIA
-                || species == Species.FALLAENSIS || species == Species.TAHINA) {
+                || species == Species.FALLAENSIS || species == Species.TAHINA || species == Species.RAVENALA) {
             return;
         }
         FruitBlock fruit = switch (species) {
@@ -153,6 +162,7 @@ public final class PalmBuilder {
             case WINDMILL -> UltraPalms.WINDMILL_CLUSTER.get();
             case LICUALA -> UltraPalms.LICUALA_CLUSTER.get();
             case PAUROTIS -> UltraPalms.PAUROTIS_CLUSTER.get();
+            case PSEUDOPHOENIX -> UltraPalms.PSEUDOPHOENIX_CLUSTER.get();
             default -> UltraPalms.DOUM_CLUSTER.get();
         };
         for (Direction side : Direction.Plane.HORIZONTAL) {
