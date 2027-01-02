@@ -127,7 +127,8 @@ public final class PalmBuilder {
         };
         for (Direction side : Direction.Plane.HORIZONTAL) {
             BlockPos pos = top.relative(side);
-            if (level.getBlockState(pos).isAir() && random.nextInt(4) != 0) {
+            // the coconut spiral needs all four sides
+            if (level.getBlockState(pos).isAir() && (species == Species.COCONUT || random.nextInt(4) != 0)) {
                 level.setBlock(pos, fruit.defaultBlockState().setValue(FruitBlock.FACING, side).setValue(FruitBlock.AGE, age), 3);
             }
         }

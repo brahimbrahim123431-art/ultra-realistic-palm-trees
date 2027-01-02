@@ -182,4 +182,17 @@ public class PalmTests {
         }
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void coconutPalmFruitsOnAllFourSides(GameTestHelper helper) {
+        helper.setBlock(BASE.below(), Blocks.DIRT);
+        ServerLevel level = helper.getLevel();
+        PalmBuilder.build(level, helper.absolutePos(BASE), Species.COCONUT, 12, 3, level.random);
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            if (!helper.getBlockState(BASE.above(11).relative(side)).is(UltraPalms.COCONUT_CLUSTER.get())) {
+                helper.fail("no coconuts on the " + side + " side");
+            }
+        }
+        helper.succeed();
+    }
 }
