@@ -116,6 +116,87 @@ final class FanCrown {
         return middle.add(along.scale(radius)).add(normal.scale(radius * (0.1 + fold))).add(0, -radius * 0.16, 0);
     }
 
+    /** Petticoat palm: stiff, crowded, almost stalkless fans that stand out like a brush. */
+    static void stiffFans(Mesh mesh, Vec3 centre, int count, double scale, float time, float wind, int skip) {
+        for (int i = 0; i < count; i++) {
+            int seed = 500 + i;
+            double age = i / (double) (count - 1);
+            double yaw = i * 2.39996;
+            double lift = 1.45 - 1.55 * age + DateCrownModel.jitter(seed) * 0.1;
+            double blade = (1.55 + 0.3 * Math.sin(Math.PI * age)) * scale;
+            int colour = mix(0xB4DC62, 0x62983A, age);
+
+            Vec3 flat = new Vec3(Math.cos(yaw), 0, Math.sin(yaw));
+            Vec3 side = new Vec3(-flat.z, 0, flat.x);
+            Vec3 dir = flat.scale(Math.cos(lift)).add(0, Math.sin(lift), 0);
+            Vec3 normal = side.cross(dir).normalize();
+            if (normal.y < 0) {
+                normal = normal.scale(-1);
+            }
+            double sway = Math.sin(time * 0.06 + seed * 1.7) * 0.03 * wind;
+            Vec3 hub = centre.add(dir.scale(0.28 * scale)).add(0.06 * (wind - 1), sway, 0);
+            tube(mesh, centre, hub, 0.06 * scale, 0.04 * scale, 4, 0xC9C07A);
+
+            int segments = 26 / skip;
+            double spread = 3.7;
+            double step = spread / segments;
+            for (int s = 0; s < segments; s++) {
+                double angle = -spread / 2 + step * (s + 0.5);
+                double length = blade * (0.74 + 0.26 * Math.cos(angle / 2)) * (1 + DateCrownModel.jitter(seed * 41 + s) * 0.07);
+                Vec3 along = dir.scale(Math.cos(angle)).add(side.scale(Math.sin(angle)));
+                Vec3 across = dir.scale(-Math.sin(angle)).add(side.scale(Math.cos(angle)));
+                Vec3 mid = hub.add(along.scale(length * 0.62)).add(normal.scale(length * 0.07));
+                Vec3 tip = hub.add(along.scale(length)).add(0, -length * 0.05, 0);
+                double half = length * 0.62 * step * 0.54;
+                Vec3 pleat = normal.scale(half * 0.4);
+                Vec3 left = mid.add(across.scale(half)).add(pleat);
+                Vec3 right = mid.subtract(across.scale(half)).subtract(pleat);
+                Vec3 thin = across.scale(0.012);
+                int shade = s % 2 == 0 ? colour : mix(colour, 0x203018, 0.2);
+                mesh.quad(hub.subtract(thin), hub.add(thin), left, right, 0.0F, 0.0F, 1.0F, 0.6F, shade);
+                mesh.quad(right, left, tip.add(thin.scale(0.4)), tip.subtract(thin.scale(0.4)), 0.0F, 0.6F, 1.0F, 1.0F, shade);
+            }
+        }
+    }
+
+    private static final int[] STRAW = {0xE8DDC0, 0xCDBE98, 0xF2EAD2, 0xB5A078, 0xD8CCB0};
+
+    /**
+     * The petticoat: rows of dead leaves hanging from just under the crown down the whole trunk,
+     * {@code height} blocks, without going into the ground.
+     */
+    static void petticoat(Mesh mesh, Vec3 centre, int height, float time, float wind, int skip) {
+        double top = centre.y - 0.1;
+        double ground = -height + 0.03;
+        int row = 0;
+        for (double y = top; y > ground + 0.35; y -= 0.26, row++) {
+            double down = (top - y) / (top - ground);
+            int count = 28 / skip;
+            for (int i = 0; i < count; i++) {
+                int seed = row * 37 + i;
+                double jitter = DateCrownModel.jitter(seed + 900);
+                double a = (i + 0.4 * jitter) * 2 * Math.PI / count + row * 0.7;
+                Vec3 out = new Vec3(Math.cos(a), 0, Math.sin(a));
+                Vec3 side = new Vec3(-out.z, 0, out.x);
+                Vec3 root = new Vec3(0.5, y, 0.5).add(out.scale(0.26 + 0.12 * down));
+                double length = 0.95 + 0.35 * DateCrownModel.jitter(seed + 901);
+                double reach = 0.34 + 0.18 * DateCrownModel.jitter(seed + 902);
+                double sway = Math.sin(time * 0.05 + seed) * 0.025 * wind;
+                Vec3 mid = root.add(out.scale(reach * 0.8)).add(0, -length * 0.4, 0);
+                Vec3 tip = root.add(out.scale(reach + sway));
+                tip = new Vec3(tip.x, Math.max(ground, y - length), tip.z);
+                mid = new Vec3(mid.x, Math.max(ground, mid.y), mid.z);
+                Vec3 w = side.scale(0.085 * (skip == 1 ? 1 : 1.6));
+                Vec3 thin = w.scale(0.2);
+                // the leaves at the top have only just died and are still brown
+                int colour = row < 2 ? 0xC2A060 : STRAW[Math.floorMod(seed * 7, STRAW.length)];
+                mesh.quad(root.subtract(thin), root.add(thin), mid.add(w), mid.subtract(w), 0.0F, 0.0F, 1.0F, 0.5F, colour);
+                mesh.quad(mid.subtract(w), mid.add(w), tip.add(thin.scale(0.3)), tip.subtract(thin.scale(0.3)),
+                        0.0F, 0.5F, 1.0F, 1.0F, colour);
+            }
+        }
+    }
+
     private static void fan(Mesh mesh, Vec3 root, double yaw, double lift, double stalk, double blade, int colour,
                             int seed, float time, float wind, int skip) {
         Vec3 flat = new Vec3(Math.cos(yaw), 0, Math.sin(yaw));

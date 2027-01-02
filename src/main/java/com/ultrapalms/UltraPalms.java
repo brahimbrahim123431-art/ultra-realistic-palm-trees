@@ -103,7 +103,14 @@ public class UltraPalms {
     public static final DeferredBlock<SpiralTrunkBlock> SPIRAL_TRUNK = BLOCKS.register("spiral_coconut_trunk",
             () -> new SpiralTrunkBlock(wood().noOcclusion()));
 
+    public static final DeferredBlock<TrunkBlock> COPERNICIA_TRUNK = BLOCKS.register("copernicia_palm_trunk", () -> new TrunkBlock(wood().noOcclusion(), 10));
+    public static final DeferredBlock<CrownBlock> COPERNICIA_CROWN = BLOCKS.register("copernicia_palm_crown", () -> new CrownBlock(plant(), Species.COPERNICIA));
+    public static final DeferredBlock<PalmSaplingBlock> COPERNICIA_SAPLING = BLOCKS.register("copernicia_palm_sapling",
+            () -> new PalmSaplingBlock(plant().noCollission().instabreak().randomTicks(), Species.COPERNICIA));
+
     static {
+        ITEMS.registerSimpleBlockItem(COPERNICIA_TRUNK);
+        ITEMS.registerSimpleBlockItem(COPERNICIA_SAPLING);
         ITEMS.registerSimpleBlockItem(LICUALA_TRUNK);
         ITEMS.registerSimpleBlockItem(LICUALA_SAPLING);
         ITEMS.registerSimpleBlockItem(PAUROTIS_TRUNK);
@@ -127,7 +134,7 @@ public class UltraPalms {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrownBlockEntity>> CROWN_ENTITY = BLOCK_ENTITIES.register("crown",
             () -> BlockEntityType.Builder.of(CrownBlockEntity::new, DATE_CROWN.get(), COCONUT_CROWN.get(), DOUM_CROWN.get(), BISMARCK_CROWN.get(),
-                    FOXTAIL_CROWN.get(), SPINDLE_CROWN.get(), WINDMILL_CROWN.get(), LICUALA_CROWN.get(), PAUROTIS_CROWN.get()).build(null));
+                    FOXTAIL_CROWN.get(), SPINDLE_CROWN.get(), WINDMILL_CROWN.get(), LICUALA_CROWN.get(), PAUROTIS_CROWN.get(), COPERNICIA_CROWN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FruitBlockEntity>> FRUIT_ENTITY = BLOCK_ENTITIES.register("fruit",
             () -> BlockEntityType.Builder.of(FruitBlockEntity::new, DATE_CLUSTER.get(), COCONUT_CLUSTER.get(), DOUM_CLUSTER.get(), FOXTAIL_CLUSTER.get(), WINDMILL_CLUSTER.get(), LICUALA_CLUSTER.get(), PAUROTIS_CLUSTER.get()).build(null));
 
@@ -148,6 +155,8 @@ public class UltraPalms {
     /** Always a spiral one, for {@code /place feature}; it does not appear in new worlds by itself. */
     public static final DeferredHolder<Feature<?>, PalmFeature> SPIRAL_COCONUT_FEATURE =
             FEATURES.register("spiral_coconut_palm", () -> new PalmFeature(Species.COCONUT, true));
+
+    public static final DeferredHolder<Feature<?>, PalmFeature> COPERNICIA_FEATURE = FEATURES.register("copernicia_palm", () -> new PalmFeature(Species.COPERNICIA));
 
     static {
         TABS.register("palms", () -> CreativeModeTab.builder()

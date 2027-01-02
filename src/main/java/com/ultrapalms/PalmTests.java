@@ -230,4 +230,9 @@ public class PalmTests {
         }
         helper.succeed();
     }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void petticoatPalmGrowsAndFalls(GameTestHelper helper) {
+        plantAndGrow(helper, UltraPalms.COPERNICIA_SAPLING.get(), Species.COPERNICIA, UltraPalms.COPERNICIA_CROWN.get());
+    }
 }

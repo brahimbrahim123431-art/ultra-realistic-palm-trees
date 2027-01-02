@@ -9,7 +9,8 @@ public enum Species {
     SPINDLE("spindle", 2, 2),
     WINDMILL("windmill", 3, 2),
     LICUALA("licuala", 1, 1),
-    PAUROTIS("paurotis", 2, 2);
+    PAUROTIS("paurotis", 2, 2),
+    COPERNICIA("copernicia", 1, 1);
 
     public final String id;
     public final int youngHeight;

@@ -24,6 +24,7 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
     private static final ResourceLocation COCONUT = texture("coconut_frond");
     private static final ResourceLocation HEART = texture("crown_heart");
     private static final ResourceLocation SHAFT = texture("shaft");
+    private static final ResourceLocation DRY_LEAF = texture("dry_leaf");
     private static final ResourceLocation DOUM_BARK =
             ResourceLocation.fromNamespaceAndPath(UltraPalms.MODID, "textures/block/doum_bark.png");
 
@@ -101,6 +102,17 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
             if (state.getValue(CrownBlock.SIZE) == 3) {
                 FanCrown.skirt(fans, centre.add(0, -0.35, 0), 4, 0.5, 0.65, 0xA0845A, scale, time, wind, skip);
             }
+            return;
+        }
+        if (block.species == Species.COPERNICIA) {
+            int trunk = 0;
+            while (level.getBlockState(crown.getBlockPos().below(trunk + 1)).getBlock() instanceof TrunkBlock) {
+                trunk++;
+            }
+            Mesh dead = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(DRY_LEAF)), pose.last(), light, overlay);
+            FanCrown.petticoat(dead, centre, trunk, time, wind, skip);
+            Mesh fans = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(LEAFLET)), pose.last(), light, overlay);
+            FanCrown.stiffFans(fans, centre, 34, scale, time, wind, skip);
             return;
         }
         if (block.species == Species.DOUM) {

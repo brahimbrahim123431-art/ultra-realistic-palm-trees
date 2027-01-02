@@ -22,6 +22,7 @@ public final class PalmBuilder {
             case WINDMILL -> UltraPalms.WINDMILL_TRUNK.get();
             case LICUALA -> UltraPalms.LICUALA_TRUNK.get();
             case PAUROTIS -> UltraPalms.PAUROTIS_TRUNK.get();
+            case COPERNICIA -> UltraPalms.COPERNICIA_TRUNK.get();
         };
         return block.defaultBlockState().setValue(TrunkBlock.NATURAL, true);
     }
@@ -37,6 +38,7 @@ public final class PalmBuilder {
             case WINDMILL -> UltraPalms.WINDMILL_CROWN.get();
             case LICUALA -> UltraPalms.LICUALA_CROWN.get();
             case PAUROTIS -> UltraPalms.PAUROTIS_CROWN.get();
+            case COPERNICIA -> UltraPalms.COPERNICIA_CROWN.get();
         };
     }
 
@@ -130,8 +132,8 @@ public final class PalmBuilder {
 
     /** Hangs bunches on the free sides of the top trunk block. */
     public static void addFruit(LevelAccessor level, BlockPos top, Species species, RandomSource random, int age) {
-        // The Bismarck and spindle palms bear nothing worth picking.
-        if (species == Species.BISMARCK || species == Species.SPINDLE) {
+        // The Bismarck, spindle and petticoat palms bear nothing worth picking.
+        if (species == Species.BISMARCK || species == Species.SPINDLE || species == Species.COPERNICIA) {
             return;
         }
         FruitBlock fruit = switch (species) {
