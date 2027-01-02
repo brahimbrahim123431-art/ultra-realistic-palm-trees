@@ -1,6 +1,6 @@
 {
  "type": "neoforge:add_features",
- "biomes": "#minecraft:is_savanna",
+ "biomes": "minecraft:savanna_plateau",
  "features": "ultra_palms:bismarck_palm",
  "step": "vegetal_decoration"
 }

@@ -1,6 +1,6 @@
 {
  "type": "neoforge:add_features",
- "biomes": "#minecraft:is_savanna",
+ "biomes": "minecraft:savanna",
  "features": "ultra_palms:doum_palm",
  "step": "vegetal_decoration"
 }

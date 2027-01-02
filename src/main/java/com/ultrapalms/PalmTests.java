@@ -2,6 +2,10 @@ package com.ultrapalms;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
@@ -254,5 +258,48 @@ public class PalmTests {
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void pseudophoenixPalmGrowsAndFalls(GameTestHelper helper) {
         plantAndGrow(helper, UltraPalms.PSEUDOPHOENIX_SAPLING.get(), Species.PSEUDOPHOENIX, UltraPalms.PSEUDOPHOENIX_CROWN.get());
+    }
+
+    /** Every palm has a biome of its own, and new terrain in that biome really gets it. */
+    @GameTest(template = "empty")
+    public static void everyPalmHasItsOwnBiome(GameTestHelper helper) {
+        String[][] homes = {
+                {"date", "desert"},
+                {"coconut", "beach"},
+                {"doum", "savanna"},
+                {"bismarck", "savanna_plateau"},
+                {"foxtail", "windswept_savanna"},
+                {"spindle", "flower_forest"},
+                {"windmill", "forest"},
+                {"licuala", "jungle"},
+                {"paurotis", "swamp"},
+                {"copernicia", "sunflower_plains"},
+                {"fallaensis", "plains"},
+                {"tahina", "mangrove_swamp"},
+                {"ravenala", "sparse_jungle"},
+                {"pseudophoenix", "wooded_badlands"},
+        };
+        if (homes.length != Species.values().length) {
+            helper.fail("a palm has no biome");
+        }
+        var biomes = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
+        for (String[] home : homes) {
+            ResourceKey<PlacedFeature> palm = ResourceKey.create(Registries.PLACED_FEATURE,
+                    ResourceLocation.fromNamespaceAndPath("ultra_palms", home[0] + "_palm"));
+            int found = 0;
+            for (var biome : biomes.holders().toList()) {
+                if (biome.value().getGenerationSettings().features().stream()
+                        .anyMatch(step -> step.stream().anyMatch(feature -> feature.is(palm)))) {
+                    found++;
+                    if (!biome.key().location().getPath().equals(home[1])) {
+                        helper.fail(home[0] + " palm also grows in " + biome.key().location());
+                    }
+                }
+            }
+            if (found != 1) {
+                helper.fail(home[0] + " palm does not grow in " + home[1]);
+            }
+        }
+        helper.succeed();
     }
 }

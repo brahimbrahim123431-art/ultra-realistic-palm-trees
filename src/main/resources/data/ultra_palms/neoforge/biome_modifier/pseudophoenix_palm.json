@@ -1,6 +1,6 @@
 {
  "type": "neoforge:add_features",
- "biomes": "#minecraft:is_savanna",
+ "biomes": "minecraft:wooded_badlands",
  "features": "ultra_palms:pseudophoenix_palm",
  "step": "vegetal_decoration"
 }

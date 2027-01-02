@@ -1,6 +1,6 @@
 {
  "type": "neoforge:add_features",
- "biomes": "#minecraft:is_beach",
+ "biomes": "minecraft:beach",
  "features": "ultra_palms:coconut_palm",
  "step": "vegetal_decoration"
 }

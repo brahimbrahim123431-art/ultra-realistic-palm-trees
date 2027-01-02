@@ -1,6 +1,6 @@
 {
  "type": "neoforge:add_features",
- "biomes": "#minecraft:is_jungle",
+ "biomes": "minecraft:jungle",
  "features": "ultra_palms:licuala_palm",
  "step": "vegetal_decoration"
 }
