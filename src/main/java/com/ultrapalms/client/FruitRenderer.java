@@ -66,11 +66,11 @@ public class FruitRenderer implements BlockEntityRenderer<FruitBlockEntity> {
         }
         if (block.species == Species.LICUALA) {
             // shiny berries: green, then orange, then bright red
-            date(mesh, out, side.scale(swing), LICUALA_COLOURS[age], 0.042 + 0.007 * age, 1.1, Mesh.detail(fruit.getBlockPos()));
+            date(mesh, out, side.scale(swing), LICUALA_COLOURS[age], 0.038 + 0.006 * age, 1.1, Mesh.detail(fruit.getBlockPos()), -0.9, -0.15);
             return;
         }
         if (block.species == Species.PAUROTIS) {
-            date(mesh, out, side.scale(swing), PAUROTIS_COLOURS[age], 0.032 + 0.005 * age, 1.0, Mesh.detail(fruit.getBlockPos()));
+            date(mesh, out, side.scale(swing), PAUROTIS_COLOURS[age], 0.032 + 0.005 * age, 1.0, Mesh.detail(fruit.getBlockPos()), -0.9, -0.15);
             return;
         }
         boolean doum = block.species == Species.DOUM;
@@ -111,9 +111,15 @@ public class FruitRenderer implements BlockEntityRenderer<FruitBlockEntity> {
 
     /** A heavy bunch of individual dates on an arching orange stalk. */
     private static void date(Mesh mesh, Vec3 out, Vec3 swing, int[] colours, double base, double stretch, int skip) {
+        date(mesh, out, swing, colours, base, stretch, skip, -0.75, 0.5);
+    }
+
+    /** {@code from} and {@code to} place the two ends of the stalk; thin trunks need them closer in. */
+    private static void date(Mesh mesh, Vec3 out, Vec3 swing, int[] colours, double base, double stretch, int skip,
+                             double from, double to) {
         Vec3 side = new Vec3(-out.z, 0, out.x);
-        Vec3 anchor = new Vec3(0.5, 1.3, 0.5).subtract(out.scale(0.75));
-        Vec3 centre = new Vec3(0.5, 0.9, 0.5).add(out.scale(0.5)).add(swing);
+        Vec3 anchor = new Vec3(0.5, 1.3, 0.5).add(out.scale(from));
+        Vec3 centre = new Vec3(0.5, 0.9, 0.5).add(out.scale(to)).add(swing);
         Vec3 bend = anchor.add(centre.subtract(anchor).scale(0.5)).add(0, 0.45, 0);
         Vec3 previous = anchor;
         Vec3 w = side.scale(0.035);
