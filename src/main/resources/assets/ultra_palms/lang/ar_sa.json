@@ -31,5 +31,15 @@
  "block.ultra_palms.windmill_palm_trunk": "جذع نخلة طاحونة الهواء",
  "block.ultra_palms.windmill_palm_crown": "رأس نخلة طاحونة الهواء",
  "block.ultra_palms.windmill_cluster": "عنقود طاحونة الهواء",
- "block.ultra_palms.windmill_palm_sapling": "شتلة طاحونة الهواء"
+ "block.ultra_palms.windmill_palm_sapling": "شتلة طاحونة الهواء",
+ "item.ultra_palms.licuala_fruit": "ثمار الليكوالا",
+ "block.ultra_palms.licuala_palm_trunk": "جذع نخلة الليكوالا",
+ "block.ultra_palms.licuala_palm_crown": "رأس نخلة الليكوالا",
+ "block.ultra_palms.licuala_cluster": "عنقود الليكوالا",
+ "block.ultra_palms.licuala_palm_sapling": "شتلة الليكوالا",
+ "item.ultra_palms.paurotis_fruit": "ثمار الباوروتيس",
+ "block.ultra_palms.paurotis_palm_trunk": "جذع نخلة الباوروتيس",
+ "block.ultra_palms.paurotis_palm_crown": "رأس نخلة الباوروتيس",
+ "block.ultra_palms.paurotis_cluster": "عنقود الباوروتيس",
+ "block.ultra_palms.paurotis_palm_sapling": "شتلة الباوروتيس"
 }

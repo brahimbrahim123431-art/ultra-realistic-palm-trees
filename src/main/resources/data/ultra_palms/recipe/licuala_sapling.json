@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "ultra_palms:licuala_fruit"
+  },
+  {
+   "item": "minecraft:bone_meal"
+  }
+ ],
+ "result": {
+  "id": "ultra_palms:licuala_palm_sapling",
+  "count": 1
+ }
+}

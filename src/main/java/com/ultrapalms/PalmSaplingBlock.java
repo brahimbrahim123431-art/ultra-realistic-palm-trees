@@ -55,6 +55,7 @@ public class PalmSaplingBlock extends BushBlock implements BonemealableBlock {
             level.setBlock(pos, state.setValue(STAGE, stage + 1), 3);
         } else if (PalmBuilder.hasRoom(level, pos, species.youngHeight + 1)) {
             PalmBuilder.build(level, pos, species, species.youngHeight, 0, random);
+            PalmBuilder.clump(level, pos, species, false, random);
         }
     }
 

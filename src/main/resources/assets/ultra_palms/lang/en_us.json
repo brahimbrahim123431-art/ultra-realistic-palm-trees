@@ -31,5 +31,15 @@
  "block.ultra_palms.windmill_palm_trunk": "Windmill Palm Trunk",
  "block.ultra_palms.windmill_palm_crown": "Windmill Palm Crown",
  "block.ultra_palms.windmill_cluster": "Windmill Palm Cluster",
- "block.ultra_palms.windmill_palm_sapling": "Windmill Palm Sapling"
+ "block.ultra_palms.windmill_palm_sapling": "Windmill Palm Sapling",
+ "item.ultra_palms.licuala_fruit": "Licuala Fruit",
+ "block.ultra_palms.licuala_palm_trunk": "Licuala Palm Trunk",
+ "block.ultra_palms.licuala_palm_crown": "Licuala Palm Crown",
+ "block.ultra_palms.licuala_cluster": "Licuala Cluster",
+ "block.ultra_palms.licuala_palm_sapling": "Licuala Sapling",
+ "item.ultra_palms.paurotis_fruit": "Paurotis Fruit",
+ "block.ultra_palms.paurotis_palm_trunk": "Paurotis Palm Trunk",
+ "block.ultra_palms.paurotis_palm_crown": "Paurotis Palm Crown",
+ "block.ultra_palms.paurotis_cluster": "Paurotis Cluster",
+ "block.ultra_palms.paurotis_palm_sapling": "Paurotis Sapling"
 }

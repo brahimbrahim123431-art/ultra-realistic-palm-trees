@@ -29,6 +29,7 @@ public class PalmFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
         PalmBuilder.build(level, base, species, height, 3, random);
+        PalmBuilder.clump(level, base, species, true, random);
         return true;
     }
 }

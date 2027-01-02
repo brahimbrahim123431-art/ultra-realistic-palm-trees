@@ -145,4 +145,41 @@ public class PalmTests {
     public static void windmillPalmGrowsAndFalls(GameTestHelper helper) {
         plantAndGrow(helper, UltraPalms.WINDMILL_SAPLING.get(), Species.WINDMILL, UltraPalms.WINDMILL_CROWN.get());
     }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void licualaPalmGrowsAndFalls(GameTestHelper helper) {
+        plantAndGrow(helper, UltraPalms.LICUALA_SAPLING.get(), Species.LICUALA, UltraPalms.LICUALA_CROWN.get());
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void paurotisPalmGrowsAndFalls(GameTestHelper helper) {
+        plantAndGrow(helper, UltraPalms.PAUROTIS_SAPLING.get(), Species.PAUROTIS, UltraPalms.PAUROTIS_CROWN.get());
+    }
+
+    @GameTest(template = "empty")
+    public static void paurotisSaplingGrowsIntoAClump(GameTestHelper helper) {
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                helper.setBlock(BASE.offset(x, -1, z), Blocks.DIRT);
+            }
+        }
+        helper.setBlock(BASE, UltraPalms.PAUROTIS_SAPLING.get());
+        ServerLevel level = helper.getLevel();
+        BlockPos base = helper.absolutePos(BASE);
+        for (int i = 0; i < 3; i++) {
+            UltraPalms.PAUROTIS_SAPLING.get().advance(level.getBlockState(base), level, base, level.random);
+        }
+        int stems = 0;
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                if (helper.getBlockState(BASE.offset(x, 0, z)).is(UltraPalms.PAUROTIS_TRUNK.get())) {
+                    stems++;
+                }
+            }
+        }
+        if (stems != 4) {
+            helper.fail("expected a clump of four stems, found " + stems);
+        }
+        helper.succeed();
+    }
 }

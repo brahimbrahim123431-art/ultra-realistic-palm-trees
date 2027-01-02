@@ -64,6 +64,15 @@ public class FruitRenderer implements BlockEntityRenderer<FruitBlockEntity> {
             date(mesh, out, side.scale(swing), WINDMILL_COLOURS[age], 0.038 + 0.006 * age, 1.05, Mesh.detail(fruit.getBlockPos()));
             return;
         }
+        if (block.species == Species.LICUALA) {
+            // shiny berries: green, then orange, then bright red
+            date(mesh, out, side.scale(swing), LICUALA_COLOURS[age], 0.042 + 0.007 * age, 1.1, Mesh.detail(fruit.getBlockPos()));
+            return;
+        }
+        if (block.species == Species.PAUROTIS) {
+            date(mesh, out, side.scale(swing), PAUROTIS_COLOURS[age], 0.032 + 0.005 * age, 1.0, Mesh.detail(fruit.getBlockPos()));
+            return;
+        }
         boolean doum = block.species == Species.DOUM;
         boolean foxtail = block.species == Species.FOXTAIL;
         for (int i = 0; i <= 8; i++) {
@@ -89,6 +98,16 @@ public class FruitRenderer implements BlockEntityRenderer<FruitBlockEntity> {
             {0x9DAA3C, 0xB0B846, 0x8A9A34, 0xBCC052, 0x93A238},
             {0xE2C23A, 0xD4B030, 0xEDD255, 0xC9A428, 0xDDBB36},
             {0x2C3458, 0x3A4570, 0x1E2440, 0x465078, 0x262C4C}};
+
+    private static final int[][] LICUALA_COLOURS = {
+            {0x6F9A38, 0x7DAA40, 0x638A30, 0x89B448, 0x739E3A},
+            {0xE8842A, 0xD9701C, 0xF29A35, 0xCC6416, 0xE27C24},
+            {0xD81F1F, 0xEE3026, 0xB81418, 0xF2482E, 0xC91A1C}};
+
+    private static final int[][] PAUROTIS_COLOURS = {
+            {0x8AA040, 0x97AC48, 0x7C9238, 0xA4B850, 0x859A3E},
+            {0xE07A1E, 0xCF6A14, 0xEC8C2A, 0xC05E10, 0xD8721A},
+            {0x1E1A1C, 0x2A2428, 0x141214, 0x352C30, 0x1A1618}};
 
     /** A heavy bunch of individual dates on an arching orange stalk. */
     private static void date(Mesh mesh, Vec3 out, Vec3 swing, int[] colours, double base, double stretch, int skip) {

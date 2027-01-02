@@ -2,6 +2,7 @@ package com.ultrapalms;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -19,6 +20,8 @@ public final class PalmBuilder {
             case FOXTAIL -> UltraPalms.FOXTAIL_TRUNK.get();
             case SPINDLE -> UltraPalms.SPINDLE_TRUNK.get();
             case WINDMILL -> UltraPalms.WINDMILL_TRUNK.get();
+            case LICUALA -> UltraPalms.LICUALA_TRUNK.get();
+            case PAUROTIS -> UltraPalms.PAUROTIS_TRUNK.get();
         };
         return block.defaultBlockState().setValue(TrunkBlock.NATURAL, true);
     }
@@ -32,6 +35,8 @@ public final class PalmBuilder {
             case FOXTAIL -> UltraPalms.FOXTAIL_CROWN.get();
             case SPINDLE -> UltraPalms.SPINDLE_CROWN.get();
             case WINDMILL -> UltraPalms.WINDMILL_CROWN.get();
+            case LICUALA -> UltraPalms.LICUALA_CROWN.get();
+            case PAUROTIS -> UltraPalms.PAUROTIS_CROWN.get();
         };
     }
 
@@ -54,6 +59,31 @@ public final class PalmBuilder {
         }
     }
 
+    /**
+     * The paurotis palm grows as a clump: three more stems of different heights around the first one.
+     * They stand on the diagonals, so no stem is in the way of another stem's fruit.
+     */
+    public static void clump(LevelAccessor level, BlockPos base, Species species, boolean grown, RandomSource random) {
+        if (species != Species.PAUROTIS) {
+            return;
+        }
+        int[][] corners = {{1, 1}, {-1, 1}, {-1, -1}, {1, -1}};
+        int skipped = random.nextInt(corners.length);
+        for (int i = 0; i < corners.length; i++) {
+            if (i == skipped) {
+                continue;
+            }
+            BlockPos at = base.offset(corners[i][0], 0, corners[i][1]);
+            int size = grown ? 1 + random.nextInt(3) : 0;
+            int height = species.youngHeight + size * species.step - random.nextInt(2);
+            BlockState soil = level.getBlockState(at.below());
+            if ((soil.is(BlockTags.SAND) || soil.is(BlockTags.DIRT)) && level.getBlockState(at).canBeReplaced()
+                    && level.getFluidState(at).isEmpty() && hasRoom(level, at, height)) {
+                build(level, at, species, height, size, random);
+            }
+        }
+    }
+
     /** Places the trunk; the top four blocks of a tall palm curve to one side. */
     public static void column(LevelAccessor level, BlockPos base, Species species, int height) {
         // Derived from the position, so a palm keeps leaning the same way as it grows.
@@ -66,8 +96,8 @@ public final class PalmBuilder {
                 state = state.setValue(ShapedTrunkBlock.BOTTOM, thickness(species, y / (double) height))
                         .setValue(ShapedTrunkBlock.TOP, thickness(species, (y + 1) / (double) height));
             } else {
-                // windmill palms grow straight
-                state = state.setValue(TrunkBlock.BEND, species == Species.WINDMILL ? 0 : bend);
+                // windmill and paurotis palms grow straight
+                state = state.setValue(TrunkBlock.BEND, species == Species.WINDMILL || species == Species.PAUROTIS ? 0 : bend);
             }
             level.setBlock(base.above(y), state, 3);
         }
@@ -91,6 +121,8 @@ public final class PalmBuilder {
             case COCONUT -> UltraPalms.COCONUT_CLUSTER.get();
             case FOXTAIL -> UltraPalms.FOXTAIL_CLUSTER.get();
             case WINDMILL -> UltraPalms.WINDMILL_CLUSTER.get();
+            case LICUALA -> UltraPalms.LICUALA_CLUSTER.get();
+            case PAUROTIS -> UltraPalms.PAUROTIS_CLUSTER.get();
             default -> UltraPalms.DOUM_CLUSTER.get();
         };
         for (Direction side : Direction.Plane.HORIZONTAL) {

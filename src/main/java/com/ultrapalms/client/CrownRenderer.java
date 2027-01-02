@@ -86,6 +86,23 @@ public class CrownRenderer implements BlockEntityRenderer<CrownBlockEntity> {
             }
             return;
         }
+        if (block.species == Species.LICUALA) {
+            Mesh head = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(HEART)), pose.last(), light, overlay);
+            head.ellipsoid(centre.add(0, -0.1 * scale, 0), 0.24 * scale, 0.5 * scale, 0x9C8A5C, 6, 10);
+            Mesh leaves = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(LEAFLET)), pose.last(), light, overlay);
+            FanCrown.roundLeaves(leaves, centre, 15, scale, time, wind, skip);
+            return;
+        }
+        if (block.species == Species.PAUROTIS) {
+            Mesh head = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(HEART)), pose.last(), light, overlay);
+            head.ellipsoid(centre.add(0, -0.15 * scale, 0), 0.2 * scale, 0.55 * scale, 0x9C8258, 6, 10);
+            Mesh fans = new Mesh(buffers.getBuffer(RenderType.entityCutoutNoCull(LEAFLET)), pose.last(), light, overlay);
+            FanCrown.crown(fans, centre, 16, 0.75, 0.95, 0x9CC266, 0x55804A, scale, time, wind, skip, 3);
+            if (state.getValue(CrownBlock.SIZE) == 3) {
+                FanCrown.skirt(fans, centre.add(0, -0.35, 0), 4, 0.5, 0.65, 0xA0845A, scale, time, wind, skip);
+            }
+            return;
+        }
         if (block.species == Species.DOUM) {
             BlockPos at = crown.getBlockPos();
             Vec3[][] branches = FanCrown.doumBranches(Math.floorMod(at.getX() * 31 + at.getZ() * 17, 628) / 100.0, scale);

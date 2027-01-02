@@ -107,6 +107,8 @@ public class FruitBlock extends BaseEntityBlock {
             case COCONUT -> new ItemStack(UltraPalms.COCONUT.get(), 2 + level.random.nextInt(2));
             case FOXTAIL -> new ItemStack(UltraPalms.FOXTAIL_FRUIT.get(), 2 + level.random.nextInt(3));
             case WINDMILL -> new ItemStack(UltraPalms.WINDMILL_FRUIT.get(), 3 + level.random.nextInt(3));
+            case LICUALA -> new ItemStack(UltraPalms.LICUALA_FRUIT.get(), 2 + level.random.nextInt(3));
+            case PAUROTIS -> new ItemStack(UltraPalms.PAUROTIS_FRUIT.get(), 3 + level.random.nextInt(3));
             default -> new ItemStack(UltraPalms.DOUM_FRUIT.get(), 3 + level.random.nextInt(3));
         };
         Block.popResource(level, dropAt, fruit);

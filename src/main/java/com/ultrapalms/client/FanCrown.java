@@ -69,6 +69,53 @@ final class FanCrown {
         }
     }
 
+    /** Licuala: almost round, pleated blades with a toothed rim on long thin stalks. */
+    static void roundLeaves(Mesh mesh, Vec3 centre, int count, double scale, float time, float wind, int skip) {
+        for (int i = 0; i < count; i++) {
+            int seed = 300 + i;
+            double age = i / (double) (count - 1);
+            double yaw = i * 2.39996;
+            double lift = 1.3 - 1.45 * age + DateCrownModel.jitter(seed) * 0.12;
+            double stalk = (1.45 - 0.25 * Math.abs(age - 0.6)) * scale;
+            double radius = (0.95 + 0.12 * DateCrownModel.jitter(seed + 5)) * scale;
+            int colour = mix(0x8FC247, 0x3F7A2C, age);
+
+            Vec3 flat = new Vec3(Math.cos(yaw), 0, Math.sin(yaw));
+            Vec3 side = new Vec3(-flat.z, 0, flat.x);
+            Vec3 dir = flat.scale(Math.cos(lift)).add(0, Math.sin(lift), 0);
+            double sway = Math.sin(time * 0.05 + seed * 1.3) * 0.07 * (0.5 + 0.5 * wind);
+            Vec3 hub = centre.add(dir.scale(stalk)).add(0.12 * (wind - 1), sway, 0);
+            tube(mesh, centre, hub, 0.045 * scale, 0.025 * scale, 5, 0x7C9A45);
+
+            // the blade bends at the end of its stalk so that it faces the sky
+            double tilt = lift * 0.45 - 0.1 + Math.sin(time * 0.09 + seed) * 0.04 * wind;
+            Vec3 ahead = flat.scale(Math.cos(tilt)).add(0, Math.sin(tilt), 0);
+            Vec3 normal = side.cross(ahead).normalize();
+            if (normal.y < 0) {
+                normal = normal.scale(-1);
+            }
+            Vec3 middle = hub.add(ahead.scale(radius * 0.25));
+            int sectors = 32 / skip;
+            double spread = 5.9;
+            double step = spread / sectors;
+            for (int s = 0; s < sectors; s++) {
+                double a0 = -spread / 2 + step * s;
+                double a1 = a0 + step;
+                int shade = s % 2 == 0 ? colour : mix(colour, 0x1C3318, 0.2);
+                Vec3 e0 = rim(middle, ahead, side, normal, a0, radius, s % 2 == 0 ? 0.07 : -0.03);
+                Vec3 e1 = rim(middle, ahead, side, normal, a1, radius, s % 2 == 0 ? -0.03 : 0.07);
+                Vec3 notch = rim(middle, ahead, side, normal, (a0 + a1) / 2, radius * 0.9, 0.02);
+                mesh.quad(hub, e0, notch, e1, 0.3F, 0.3F, 0.7F, 0.8F, shade);
+            }
+        }
+    }
+
+    private static Vec3 rim(Vec3 middle, Vec3 ahead, Vec3 side, Vec3 normal, double angle, double radius, double fold) {
+        Vec3 along = ahead.scale(Math.cos(angle)).add(side.scale(Math.sin(angle)));
+        // cupped near the middle, the edge sags under its own weight
+        return middle.add(along.scale(radius)).add(normal.scale(radius * (0.1 + fold))).add(0, -radius * 0.16, 0);
+    }
+
     private static void fan(Mesh mesh, Vec3 root, double yaw, double lift, double stalk, double blade, int colour,
                             int seed, float time, float wind, int skip) {
         Vec3 flat = new Vec3(Math.cos(yaw), 0, Math.sin(yaw));
